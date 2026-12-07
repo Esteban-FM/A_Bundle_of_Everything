@@ -1,7 +1,15 @@
 @import "tailwindcss";
 
-/* Tokens de diseño (colores, fuentes) — se ajustarán con el diseño base */
+/* Tokens de diseño — colores tomados del diseño base (aproximados, ajustar con los HEX reales) */
 @theme {
+  --color-crema: #f4f3ec;
+  --color-cafe: #362624;
+  --color-cafe-claro: #4b3c39;
+  --color-tinta: #2e3486;
+  --color-coral: #e8907b;
+
+  /* Tipografía provisional hasta definir la del diseño */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
@@ -9,5 +17,5 @@ html {
 }
 
 body {
-  @apply min-h-dvh bg-white text-neutral-900 antialiased;
+  @apply min-h-svh bg-crema font-sans text-cafe antialiased;
 }
