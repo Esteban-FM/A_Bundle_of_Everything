@@ -38,11 +38,3 @@ export const preRegistro = {
     { label: 'Ver otras colecciones', href: '#colecciones', variante: 'oscuro' },
   ],
 }
-
-export const sello = {
-  arriba: 'Little things',
-  abajo: 'Worth sharing.',
-  centro: ['A Bundle of', 'Everything'],
-  anioInicio: '20',
-  anioFin: '26',
-}

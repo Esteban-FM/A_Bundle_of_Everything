@@ -1,13 +1,13 @@
 import { useState } from 'react'
 
-// Contenedor de la animación de inicio. Sin `src` muestra solo el bloque
-// de color (placeholder). Con video, el bloque hace de esqueleto de carga
-// hasta que el video puede reproducirse.
+// Contenedor de la animación de inicio. Mientras el video carga muestra un
+// esqueleto muy tenue (pulso suave); al estar listo, el video aparece con fade
+// y el contenedor queda transparente para fundirse con el fondo.
 export default function IntroVideo({ src, poster, className = '' }) {
   const [listo, setListo] = useState(false)
 
   return (
-    <div className={`relative overflow-hidden bg-cafe ${!listo && src ? 'animate-pulse' : ''} ${className}`}>
+    <div className={`relative overflow-hidden ${listo ? '' : 'animate-pulse bg-cafe/5'} ${className}`}>
       {src && (
         <video
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${listo ? 'opacity-100' : 'opacity-0'}`}
