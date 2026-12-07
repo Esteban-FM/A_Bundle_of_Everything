@@ -11,6 +11,13 @@ import animPrincipal from '../assets/Video/Anim_P.mov'
 
 // Pantalla de Inicio → (fade al hacer scroll) → Pre-registro.
 // La sección se queda fija mientras dura el scroll de la transición.
+
+// Ajustes de la transición (para afinar en el celular):
+// - RECORRIDO: cuánto hay que deslizar para completar el cambio de pantalla
+//   (100% = una pantalla completa; menos = basta un deslizamiento más corto).
+// - SELLO_CAE_EN: en qué punto de la transición cae el sello (0 = inicio, 1 = final).
+const RECORRIDO = '60%'
+const SELLO_CAE_EN = 0.85
 export default function Inicio() {
   const root = useRef(null)
 
@@ -42,10 +49,10 @@ export default function Inicio() {
 
       let estampado = false
       const actualizarSello = (progreso) => {
-        if (!estampado && progreso > 0.97) {
+        if (!estampado && progreso >= SELLO_CAE_EN) {
           estampado = true
           estampar.restart()
-        } else if (estampado && progreso < 0.6) {
+        } else if (estampado && progreso < SELLO_CAE_EN - 0.35) {
           estampado = false
           estampar.pause()
           gsap.to(sello, { autoAlpha: 0, duration: 0.2, overwrite: true })
@@ -57,7 +64,7 @@ export default function Inicio() {
         scrollTrigger: {
           trigger: root.current,
           start: 'top top',
-          end: '+=100%',
+          end: `+=${RECORRIDO}`,
           pin: true,
           scrub: 0.6,
         },
