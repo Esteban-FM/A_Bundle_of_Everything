@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+/* Tokens de diseño (colores, fuentes) — se ajustarán con el diseño base */
+@theme {
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply min-h-dvh bg-white text-neutral-900 antialiased;
+}
