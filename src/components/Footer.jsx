@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { footer } from '../data/sitio'
 
 export default function Footer({ className = '' }) {
@@ -11,9 +12,9 @@ export default function Footer({ className = '' }) {
           {footer.instagram.label}
         </a>
       </div>
-      <a href={footer.privacidad.href} className="font-bold">
+      <Link to={footer.privacidad.href} className="font-bold">
         {footer.privacidad.label}
-      </a>
+      </Link>
     </footer>
   )
 }

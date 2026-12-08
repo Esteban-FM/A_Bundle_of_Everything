@@ -8,7 +8,7 @@ export const marca = 'A Bundle of Everything'
 export const footer = {
   social: 'Social',
   instagram: { label: 'Instagram', href: '#' },
-  privacidad: { label: 'Aviso de privacidad', href: '#' },
+  privacidad: { label: 'Aviso de privacidad', href: rutas.privacidad },
 }
 
 export const inicio = {
