@@ -120,7 +120,7 @@ export const registro = {
     conexion: 'No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo; tus respuestas siguen aquí.',
     servidor: 'Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento; tus respuestas siguen aquí.',
     campos: 'Revisa que todas las preguntas tengan respuesta e inténtalo de nuevo.',
-    limite: 'Ya recibimos varios envíos desde este dispositivo. Inténtalo de nuevo más tarde.',
+    limite: 'Ya recibimos muchos envíos desde esta conexión. Inténtalo de nuevo más tarde.',
     // Tarjeta de WhatsApp (ahí no hay respuestas que conservar)
     whatsappCampos: 'Revisa el número: deben ser de 10 a 15 dígitos.',
     whatsappOtro: 'No pudimos guardar tu número. Inténtalo de nuevo.',

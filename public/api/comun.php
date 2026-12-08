@@ -15,8 +15,10 @@ const PREGUNTAS = [
 const MAX_NOMBRE = 40;
 const MAX_RESPUESTA = 600;
 
-// Contra spam: envíos permitidos por dispositivo en una hora
-const LIMITE_POR_HORA = ['coleccion' => 5, 'whatsapp' => 10];
+// Contra spam: envíos permitidos por conexión a internet en una hora.
+// Es por red, no por aparato: todos los que comparten un mismo Wi-Fi (casa,
+// oficina, evento) cuentan juntos, por eso el margen es amplio.
+const LIMITE_POR_HORA = ['coleccion' => 30, 'whatsapp' => 30];
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -113,11 +115,28 @@ function esRobot(array $datos): bool
     return isset($datos['sitio_web']) && trim((string) $datos['sitio_web']) !== '';
 }
 
-// Límite de envíos por dispositivo y hora. Guarda una "huella" (hash de la IP
+// IP de quien visita. Hostinger pone su CDN delante del sitio, así que
+// REMOTE_ADDR es la del CDN (la misma para muchísimas personas). El CDN agrega
+// la IP real AL FINAL de X-Forwarded-For; se toma la última, porque las
+// anteriores las puede inventar quien envía.
+function ipCliente(): string
+{
+    $reenviada = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '';
+    if ($reenviada !== '') {
+        $partes = array_map('trim', explode(',', $reenviada));
+        $ultima = end($partes);
+        if (filter_var($ultima, FILTER_VALIDATE_IP)) {
+            return $ultima;
+        }
+    }
+    return $_SERVER['REMOTE_ADDR'] ?? '';
+}
+
+// Límite de envíos por conexión y hora. Guarda una "huella" (hash de la IP
 // con la sal secreta), nunca la IP. También limpia registros de más de un día.
 function revisarLimite(string $tipo): void
 {
-    $huella = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . config()['sal']);
+    $huella = hash('sha256', ipCliente() . '|' . config()['sal']);
     $db = db();
     $db->exec('DELETE FROM envios WHERE creado < NOW() - INTERVAL 1 DAY');
 
