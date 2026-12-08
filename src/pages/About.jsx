@@ -45,7 +45,23 @@ export default function About() {
       gsap
         .timeline({ delay: 0.15 })
         .from('.fade-suave', { autoAlpha: 0, duration: 0.6, ease: 'power1.out' })
-        .from('h1 .anim-item', { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.1, ease: 'power2.out' }, '<0.1')
+        .from('h1 .anim-item:not(.linea-bundle, .linea-every)', { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.1, ease: 'power2.out' }, '<0.1')
+        // "BUNDLE" y "EVERY" giran en su lugar como una ruleta vertical: dan
+        // dos vueltas hacia atrás sobre un eje horizontal y frenan al llegar
+        .fromTo(
+          '.linea-bundle, .linea-every',
+          { rotationX: -720, autoAlpha: 0 },
+          {
+            rotationX: 0,
+            autoAlpha: 1,
+            transformPerspective: 400,
+            transformOrigin: '50% 50% -0.6em', // eje detrás del texto: se siente como un cilindro
+            duration: 1.8,
+            stagger: 0.3,
+            ease: 'power4.out',
+          },
+          '<0.15',
+        )
 
       // Cada bloque aparece al entrar en pantalla (de abajo hacia arriba, suave)
       ScrollTrigger.batch('.aparecer', {
