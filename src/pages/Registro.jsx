@@ -133,7 +133,7 @@ const limpiarEspacios = (evento) => {
 }
 
 function Campo({ id, numero, etiqueta, descripcion, tipo }) {
-  const idDescripcion = `${id}-descripcion`
+  const idDescripcion = descripcion ? `${id}-descripcion` : undefined
   // text-base (16px) en los campos evita que el iPhone haga zoom al escribir
   const estiloCampo =
     'mt-2.5 w-full rounded-sm bg-white px-3 py-2 text-base text-cafe outline-none focus-visible:ring-2 focus-visible:ring-cafe/40'
@@ -144,9 +144,11 @@ function Campo({ id, numero, etiqueta, descripcion, tipo }) {
         {numero && `${numero}. `}
         {etiqueta}
       </label>
-      <p id={idDescripcion} className={`mt-0.5 text-[9px] leading-snug ${numero ? 'pl-4' : ''}`}>
-        {descripcion}
-      </p>
+      {descripcion && (
+        <p id={idDescripcion} className={`mt-0.5 text-[9px] leading-snug ${numero ? 'pl-4' : ''}`}>
+          {descripcion}
+        </p>
+      )}
       {tipo === 'area' ? (
         <textarea id={id} name={id} rows={1} required onBlur={limpiarEspacios} aria-describedby={idDescripcion} className={`${estiloCampo} h-11 resize-none py-2.5 leading-6`} />
       ) : (

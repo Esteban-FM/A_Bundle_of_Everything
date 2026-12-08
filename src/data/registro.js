@@ -15,8 +15,10 @@ export const registro = {
       descripcion: 'Este nombre será el título de tu colección, estará visible para otras personas.',
       tipo: 'texto',
     },
+    // Preguntas 01–08. El `id` es el mismo de src/data/preguntas.js, así cada
+    // respuesta aparece en su renglón de la tarjeta abierta.
     {
-      id: 'lectura',
+      id: 'libro',
       numero: '01',
       etiqueta: 'Algo que leíste y te voló la mente.',
       descripcion:
@@ -27,16 +29,23 @@ export const registro = {
       id: 'musica',
       numero: '02',
       etiqueta: 'Descubrimiento o redescubrimiento musical del 2026.',
-      descripcion: 'Una canción, álbum que recomendarías.',
+      descripcion: '¡Canción, álbum o artista que escuchaste sin parar!',
       tipo: 'area',
     },
     {
-      id: 'visual',
+      id: 'audiovisual',
       numero: '03',
       etiqueta: 'Algo que viste y te urge que todos vean.',
       descripcion: 'Una película, serie, documental o video que recomendarías sin pensarlo dos veces.',
       tipo: 'area',
     },
+    // PROVISIONAL (04–08): etiqueta = título de la tarjeta, sin descripción.
+    // Pendiente que el cliente pase la etiqueta y descripción finales.
+    { id: 'comida', numero: '04', etiqueta: 'Joyita gastronómica.', tipo: 'area' },
+    { id: 'cafe', numero: '05', etiqueta: 'El mejooor café.', tipo: 'area' },
+    { id: 'arte', numero: '06', etiqueta: 'Obra de arte que me impresionó.', tipo: 'area' },
+    { id: 'lugar', numero: '07', etiqueta: 'Lugar más top.', tipo: 'area' },
+    { id: 'inesperado', numero: '08', etiqueta: 'Algo inesperado.', tipo: 'area' },
   ],
 
   boton: 'Compartir',
