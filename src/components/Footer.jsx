@@ -14,9 +14,14 @@ export default function Footer({ className = '' }) {
           {footer.instagram.label}
         </a>
       </div>
-      <Link to={footer.privacidad.href} className="font-bold transition-opacity hover:opacity-60">
-        {footer.privacidad.label}
-      </Link>
+      {/* Sin dirección todavía: se muestra como texto, sin llevar a ningún lado */}
+      {footer.privacidad.href ? (
+        <Link to={footer.privacidad.href} className="font-bold transition-opacity hover:opacity-60">
+          {footer.privacidad.label}
+        </Link>
+      ) : (
+        <span className="font-bold">{footer.privacidad.label}</span>
+      )}
     </footer>
   )
 }

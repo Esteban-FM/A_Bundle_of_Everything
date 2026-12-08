@@ -2,12 +2,13 @@ import { useRef } from 'react'
 import { gsap, useGSAP, ScrollTrigger } from '../lib/gsap'
 import { reducirMovimiento } from '../lib/animaciones'
 import { marca, preRegistro } from '../data/sitio'
-import { privacidad } from '../data/privacidad'
+import { about } from '../data/about'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import TituloApilado from '../components/TituloApilado'
 
-// Sección "Aviso de privacidad" (por ahora, el texto de presentación del diseño).
+// Sección "About": presentación del proyecto. Se llega desde el menú
+// (hamburguesa en celular, "About" arriba en web).
 // Animación: el título apilado aparece línea por línea; los párrafos, la frase
 // azul y el bloque del video aparecen suavemente conforme se llega a ellos.
 // Web (lg): título a la izquierda, línea vertical y el texto a la derecha.
@@ -35,7 +36,7 @@ function Parrafo({ fragmentos }) {
   )
 }
 
-export default function Privacidad() {
+export default function About() {
   const root = useRef(null)
 
   useGSAP(
@@ -62,7 +63,7 @@ export default function Privacidad() {
     { scope: root },
   )
 
-  const { parrafosAntes, frase, parrafosDespues } = privacidad
+  const { parrafosAntes, frase, parrafosDespues } = about
 
   return (
     <div ref={root} className="flex min-h-svh flex-col overflow-x-clip bg-crema">

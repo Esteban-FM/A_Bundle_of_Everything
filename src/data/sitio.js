@@ -8,7 +8,7 @@ const instagram = { label: 'Instagram', href: 'https://www.instagram.com/abundle
 
 // "Favoritos 2026" sigue la misma regla que "Ver otras colecciones": activo
 // solo en desarrollo hasta que haya registros de varias personas.
-const about = { label: 'About', href: rutas.privacidad, habilitado: true }
+const about = { label: 'About', href: rutas.about, habilitado: true }
 const favoritos = { label: 'Favoritos 2026', href: rutas.colecciones, habilitado: import.meta.env.DEV }
 
 // Menú de arriba en web
@@ -26,7 +26,9 @@ export const menuMovil = [
 export const footer = {
   social: 'Social',
   instagram,
-  privacidad: { label: 'Aviso de privacidad', href: rutas.privacidad },
+  // Aviso de privacidad: por ahora sin destino (decisión del cliente). Cuando
+  // exista el aviso legal, poner aquí su dirección en `href`.
+  privacidad: { label: 'Aviso de privacidad', href: null },
 }
 
 export const inicio = {

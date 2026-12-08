@@ -1,11 +1,9 @@
-// Contenido de la sección "Aviso de privacidad", tal como viene en el diseño.
-// OJO: este texto es una presentación del proyecto, no un aviso de privacidad
-// legal. Ver pendiente en la minuta.
+// Contenido de la sección "About", tal como viene en el diseño.
 //
 // Cada párrafo es una lista de fragmentos; `resaltado: true` va en negritas
 // cursivas, como "Bundle of Everything" o "Y esto apenas empieza.".
 // `web`: texto que reemplaza a `texto` en la versión web (lg).
-export const privacidad = {
+export const about = {
   parrafosAntes: [
     [
       { texto: 'A ' },

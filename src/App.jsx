@@ -1,9 +1,9 @@
 import { useLayoutEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 import Inicio from './pages/Inicio'
 import Registro from './pages/Registro'
 import Colecciones from './pages/Colecciones'
-import Privacidad from './pages/Privacidad'
+import About from './pages/About'
 import { rutas } from './data/rutas'
 
 // Al cambiar de página, empezar siempre desde arriba (si no, el navegador
@@ -25,7 +25,9 @@ export default function App() {
         <Route path={rutas.inicio} element={<Inicio />} />
         <Route path={rutas.registro} element={<Registro />} />
         <Route path={rutas.colecciones} element={<Colecciones />} />
-        <Route path={rutas.privacidad} element={<Privacidad />} />
+        <Route path={rutas.about} element={<About />} />
+        {/* Cualquier dirección que no exista (o una vieja) regresa al Inicio */}
+        <Route path="*" element={<Navigate to={rutas.inicio} replace />} />
       </Routes>
     </BrowserRouter>
   )

@@ -14,6 +14,8 @@ const respuestasEjemplo = {
   arte: corta,
   lugar: corta,
   inesperado: larga,
+  frase: corta,
+  favorito: corta,
 }
 
 export const coleccionesEjemplo = [

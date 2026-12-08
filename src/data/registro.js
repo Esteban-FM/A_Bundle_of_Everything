@@ -15,7 +15,7 @@ export const registro = {
       descripcion: 'Este nombre será el título de tu colección, estará visible para otras personas.',
       tipo: 'texto',
     },
-    // Preguntas 01–08. El `id` es el mismo de src/data/preguntas.js, así cada
+    // Preguntas 01–10. El `id` es el mismo de src/data/preguntas.js, así cada
     // respuesta aparece en su renglón de la tarjeta abierta.
     {
       id: 'libro',
@@ -39,13 +39,56 @@ export const registro = {
       descripcion: 'Una película, serie, documental o video que recomendarías sin pensarlo dos veces.',
       tipo: 'area',
     },
-    // PROVISIONAL (04–08): etiqueta = título de la tarjeta, sin descripción.
-    // Pendiente que el cliente pase la etiqueta y descripción finales.
-    { id: 'comida', numero: '04', etiqueta: 'Joyita gastronómica.', tipo: 'area' },
-    { id: 'cafe', numero: '05', etiqueta: 'El mejooor café.', tipo: 'area' },
-    { id: 'arte', numero: '06', etiqueta: 'Obra de arte que me impresionó.', tipo: 'area' },
-    { id: 'lugar', numero: '07', etiqueta: 'Lugar más top.', tipo: 'area' },
-    { id: 'inesperado', numero: '08', etiqueta: 'Algo inesperado.', tipo: 'area' },
+    {
+      id: 'comida',
+      numero: '04',
+      etiqueta: 'Joyita gastronómica del año.',
+      descripcion: 'Una receta, un platillo o un restaurante que merece estar en el radar de todos.',
+      tipo: 'area',
+    },
+    {
+      id: 'cafe',
+      numero: '05',
+      etiqueta: 'El mejor café, té o matcha que probaste este año.',
+      descripcion: 'Ese lugar o bebida que recomendarías probar al menos una vez.',
+      tipo: 'area',
+    },
+    {
+      id: 'arte',
+      numero: '06',
+      etiqueta: 'Una obra de arte que te impactó.',
+      descripcion: 'Una pintura, fotografía, escultura, exposición o artista que te dejó pensando.',
+      tipo: 'area',
+    },
+    {
+      id: 'lugar',
+      numero: '07',
+      etiqueta: 'Un lugar que descubriste y recomendarías visitar.',
+      descripcion: 'Una ciudad, un museo, una librería, una tienda, un lugar que quisieras compartir.',
+      tipo: 'area',
+    },
+    {
+      id: 'inesperado',
+      numero: '08',
+      etiqueta: 'El acontecimiento más top del año.',
+      descripcion: 'Una noticia, una coincidencia, algo que jamás imaginaste que sucedería.',
+      tipo: 'area',
+    },
+    {
+      id: 'frase',
+      numero: '09',
+      etiqueta: 'Una frase que definió tu año.',
+      descripcion: 'Algo que leíste, escuchaste o pensaste y que terminó acompañándote durante estos meses.',
+      tipo: 'area',
+    },
+    {
+      id: 'favorito',
+      numero: '10',
+      etiqueta: 'El favorito de tus favoritos.',
+      descripcion:
+        'Si solo pudieras compartir una cosa de todo lo que descubriste, disfrutaste o viviste este año, ¿cuál sería?',
+      tipo: 'area',
+    },
   ],
 
   boton: 'Compartir',

@@ -13,4 +13,8 @@ export const preguntas = [
   { id: 'arte', numero: '06', titulo: 'Obra de arte que me impresionó' },
   { id: 'lugar', numero: '07', titulo: 'Lugar más top' },
   { id: 'inesperado', numero: '08', titulo: 'Algo inesperado' },
+  // 09–10: no venían en el diseño de la tarjeta; títulos en primera persona
+  // como las demás (confirmados por el usuario)
+  { id: 'frase', numero: '09', titulo: 'Una frase que definió mi año' },
+  { id: 'favorito', numero: '10', titulo: 'El favorito de mis favoritos' },
 ]
