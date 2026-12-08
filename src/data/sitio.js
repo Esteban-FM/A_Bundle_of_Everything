@@ -8,8 +8,14 @@ const instagram = { label: 'Instagram', href: 'https://www.instagram.com/abundle
 
 // "Favoritos 2026" sigue la misma regla que "Ver otras colecciones": activo
 // solo en desarrollo hasta que haya registros de varias personas.
-const about = { label: 'About', href: rutas.about, habilitado: true }
-const favoritos = { label: 'Favoritos 2026', href: rutas.colecciones, habilitado: import.meta.env.DEV }
+// `fuenteWeb`: fuente del enlace en el menú de arriba (web)
+const about = { label: 'About', href: rutas.about, habilitado: true, fuenteWeb: 'font-archivo font-medium' }
+const favoritos = {
+  label: 'Favoritos 2026',
+  href: rutas.colecciones,
+  habilitado: import.meta.env.DEV,
+  fuenteWeb: 'font-archivo font-bold',
+}
 
 // Menú de arriba en web
 export const menu = [about, favoritos]

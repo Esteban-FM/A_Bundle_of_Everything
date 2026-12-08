@@ -33,13 +33,13 @@ export default function Header({ className = '' }) {
 
       {/* Menú en web */}
       <nav aria-label="Principal" className="hidden gap-[calc(var(--d)*46)] text-[calc(var(--d)*11)] font-bold tracking-[0.08em] uppercase lg:flex">
-        {menu.map(({ label, href, habilitado }) =>
+        {menu.map(({ label, href, habilitado, fuenteWeb = '' }) =>
           habilitado ? (
-            <Link key={label} to={href} className="transition-opacity hover:opacity-60">
+            <Link key={label} to={href} className={`transition-opacity hover:opacity-60 ${fuenteWeb}`}>
               {label}
             </Link>
           ) : (
-            <span key={label} aria-disabled="true" className="cursor-not-allowed opacity-40">
+            <span key={label} aria-disabled="true" className={`cursor-not-allowed opacity-40 ${fuenteWeb}`}>
               {label}
             </span>
           ),

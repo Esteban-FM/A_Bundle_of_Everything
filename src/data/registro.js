@@ -93,6 +93,16 @@ export const registro = {
 
   boton: 'Compartir',
 
+  // Descripción de la columna izquierda en web, con los cortes de línea del
+  // diseño. En la línea `fila`, la segunda parte se alinea a la derecha.
+  // `resaltado: true` va en Archivo Medium; lo demás en Archivo Light.
+  descripcionWeb: [
+    { texto: 'Una colección de cosas que' },
+    { texto: 'hicieron especial' },
+    { fila: [{ texto: 'tu año y que' }, { texto: 'vale la', resaltado: true }] },
+    { texto: 'pena compartir.', resaltado: true },
+  ],
+
   // Tarjeta emergente que aparece después de "Compartir"
   popup: {
     titulo: { resaltado: 'More favorites', resto: 'are coming!' },

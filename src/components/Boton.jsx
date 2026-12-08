@@ -16,7 +16,8 @@ const VARIANTES = {
 const HOVER = 'hover:bg-rosa hover:text-cafe'
 
 export default function Boton({ label, href, variante = 'oscuro', habilitado = true, ocupado = false, type = 'submit', className = '' }) {
-  const base = `block rounded-full py-3 text-center text-[9px] tracking-[0.14em] text-crema uppercase select-none ${VARIANTES[variante]} ${className}`
+  // Texto en Archivo Medium
+  const base = `block rounded-full py-3 text-center font-archivo text-[9px] font-medium tracking-[0.14em] text-crema uppercase select-none ${VARIANTES[variante]} ${className}`
   const activo = `${base} ${HOVER} transition-[transform,background-color,color] duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cafe`
 
   if (!habilitado) {

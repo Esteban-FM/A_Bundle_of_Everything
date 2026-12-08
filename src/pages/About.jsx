@@ -89,7 +89,8 @@ export default function About() {
         <TituloApilado
           lineas={preRegistro.titulo}
           titulo={marca}
-          className="text-cafe lg:ml-[calc(var(--d)*147)] lg:justify-self-start lg:gap-y-[calc(var(--d)*12)] lg:text-[calc(var(--d)*27)]"
+          claseItalica="font-light" // "BUNDLE" en Archivo Light; lo demás en Archivo Medium
+          className="font-archivo font-medium text-cafe lg:ml-[calc(var(--d)*147)] lg:justify-self-start lg:gap-y-[calc(var(--d)*12)] lg:text-[calc(var(--d)*27)]"
         />
 
         <div className="mt-12 flex w-[80%] max-w-md flex-col gap-4 font-archivo text-[11.5px] leading-[1.3] tracking-[0.06em] text-cafe lg:mt-0 lg:w-auto lg:max-w-none lg:justify-center lg:gap-[calc(var(--d)*16)] lg:self-stretch lg:border-l lg:border-cafe lg:pr-[calc(var(--d)*120)] lg:pl-[calc(var(--d)*125)] lg:text-[calc(var(--d)*12.5)] lg:min-h-[calc(var(--d)*470)]">

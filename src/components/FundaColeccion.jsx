@@ -37,6 +37,7 @@ export default function FundaColeccion({ nombre, color, conEntrada = false, onAb
         <EncabezadoTarjeta
           {...registro.encabezado}
           tamano="text-[5.2cqw]"
+          claseSharing="font-archivo font-bold" // "sharing" en Archivo Bold Italic
           className={`little-things absolute top-[76%] left-[10.5%] text-cafe ${oculto}`}
         />
 

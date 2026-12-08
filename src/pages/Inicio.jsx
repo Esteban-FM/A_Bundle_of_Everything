@@ -95,7 +95,7 @@ export default function Inicio() {
         {/* Cada palabra va en su propio span para el fundido desfasado */}
         <p
           aria-label={inicio.lema}
-          className="intro-item intro-lema text-[11px] tracking-[0.32em] uppercase lg:text-[calc(var(--d)*27)] lg:tracking-[0.3em]"
+          className="intro-item intro-lema font-archivo text-[11px] font-medium tracking-[0.32em] uppercase lg:text-[calc(var(--d)*27)] lg:tracking-[0.3em]"
         >
           {inicio.lema.split(' ').map((palabra, i) => (
             <span key={i} aria-hidden="true">
@@ -123,21 +123,27 @@ export default function Inicio() {
             vertical, y texto + botones a la derecha */}
         <div className="flex flex-1 flex-col items-center justify-center gap-12 pb-16 lg:grid lg:grid-cols-[calc(var(--d)*425)_1fr] lg:items-center lg:gap-0 lg:pt-[calc(var(--d)*100)] lg:pb-[calc(var(--d)*40)]">
           <div className="lg:flex lg:justify-start lg:pl-[calc(var(--d)*147)]">
-            <TituloApilado lineas={preRegistro.titulo} titulo={marca} className="lg:gap-y-[calc(var(--d)*12)] lg:text-[calc(var(--d)*27)]" />
+            {/* Archivo Medium; "BUNDLE" en Archivo Light */}
+            <TituloApilado
+              lineas={preRegistro.titulo}
+              titulo={marca}
+              className="font-archivo font-medium lg:gap-y-[calc(var(--d)*12)] lg:text-[calc(var(--d)*27)]"
+              claseItalica="font-light"
+            />
           </div>
 
           <div className="contents lg:flex lg:h-[calc(var(--d)*467)] lg:w-max lg:flex-col lg:items-center lg:justify-center lg:gap-[calc(var(--d)*58)] lg:border-l lg:border-cafe lg:pl-[calc(var(--d)*139)]">
             <TextoJustificado
               lineas={preRegistro.descripcion}
-              className="anim-item w-[60%] max-w-72 text-[9px] font-bold tracking-[0.42em] uppercase lg:w-[calc(var(--d)*423)] lg:max-w-none lg:gap-y-[calc(var(--d)*15)] lg:text-[calc(var(--d)*13.5)]"
+              className="anim-item w-[60%] max-w-72 font-archivo text-[9px] font-medium tracking-[0.42em] uppercase lg:w-[calc(var(--d)*423)] lg:max-w-none lg:gap-y-[calc(var(--d)*15)] lg:text-[calc(var(--d)*13.5)]"
             />
 
-            <div className="anim-item flex w-[42%] max-w-52 flex-col gap-3 lg:w-[calc(var(--d)*280)] lg:max-w-none lg:gap-[calc(var(--d)*19)]">
+            <div className="anim-item flex w-[54%] max-w-64 flex-col gap-3 lg:w-[calc(var(--d)*350)] lg:max-w-none lg:gap-[calc(var(--d)*19)]">
               {preRegistro.botones.map((boton) => (
                 <Boton
                   key={boton.label}
                   {...boton}
-                  className="lg:py-[calc(var(--d)*20)] lg:text-[calc(var(--d)*14)] lg:tracking-[0.08em]"
+                  className="py-2.5! lg:py-[calc(var(--d)*14)]! lg:text-[calc(var(--d)*14)] lg:tracking-[0.08em]"
                 />
               ))}
             </div>

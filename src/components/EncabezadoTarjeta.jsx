@@ -14,7 +14,8 @@ const Letras = ({ texto }) =>
 
 // Todo está medido en `em`, así que cambiando el tamaño de letra (prop `tamano`)
 // se escala completo: espacios y óvalo incluidos.
-export default function EncabezadoTarjeta({ linea1, linea2, tamano = 'text-[13px]', className = '' }) {
+// `claseSharing`: fuente/grosor de "sharing" (va en cursiva siempre).
+export default function EncabezadoTarjeta({ linea1, linea2, tamano = 'text-[13px]', className = '', claseSharing = 'font-semibold' }) {
   const [little, things] = linea1
   const [worth, sharing] = linea2
 
@@ -35,7 +36,7 @@ export default function EncabezadoTarjeta({ linea1, linea2, tamano = 'text-[13px
       <span aria-hidden="true" className="flex items-center justify-between gap-[1.2em]">
         <span className="palabra-worth">{worth}</span>
         <span className="relative px-[0.45em]">
-          <span className="palabra-sharing inline-block font-semibold italic">{sharing}</span>
+          <span className={`palabra-sharing inline-block italic ${claseSharing}`}>{sharing}</span>
           {/* Óvalo trazado "a mano": irregular y se pasa un poco del inicio */}
           <svg
             viewBox="0 0 100 40"

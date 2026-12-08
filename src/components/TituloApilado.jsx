@@ -2,7 +2,8 @@
 // a lo ancho de la línea más larga (inline-grid toma ese ancho).
 // Cada línea lleva la clase `linea-<texto>` (p. ej. .linea-bundle) para poder
 // animar una en particular.
-export default function TituloApilado({ lineas, titulo, className = '' }) {
+// `claseItalica`: clases extra solo para la línea en cursiva (p. ej. otro grosor).
+export default function TituloApilado({ lineas, titulo, className = '', claseItalica = '' }) {
   return (
     <h1 aria-label={titulo} className={`inline-grid gap-y-2 text-[22px] leading-none uppercase ${className}`}>
       {lineas.map(({ texto, estilo }) => {
@@ -19,7 +20,7 @@ export default function TituloApilado({ lineas, titulo, className = '' }) {
           <span
             key={texto}
             aria-hidden="true"
-            className={`anim-item linea-${texto.toLowerCase()} ${estilo === 'italica' ? 'tracking-[0.14em] italic' : 'tracking-[0.2em]'}`}
+            className={`anim-item linea-${texto.toLowerCase()} ${estilo === 'italica' ? `tracking-[0.14em] italic ${claseItalica}` : 'tracking-[0.2em]'}`}
           >
             {texto}
           </span>

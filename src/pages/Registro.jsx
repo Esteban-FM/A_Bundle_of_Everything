@@ -4,7 +4,6 @@ import { gsap, useGSAP } from '../lib/gsap'
 import { animarLittleThings, animarTituloFavoritos, crearEstampado, reducirMovimiento } from '../lib/animaciones'
 import { guardarRespuesta } from '../lib/respuestas'
 import { registro } from '../data/registro'
-import { colecciones } from '../data/colecciones'
 import { tituloFavoritos } from '../data/sitio'
 import selloWebUrl from '../assets/Svg/Sello_4.svg'
 import { rutas } from '../data/rutas'
@@ -112,9 +111,19 @@ export default function Registro() {
             (La página usa overflow-x-clip y no -hidden: -hidden rompe el sticky) */}
         <aside className="hidden lg:sticky lg:top-[calc(var(--d)*30)] lg:flex lg:h-[calc(var(--d)*483)] lg:flex-col lg:justify-center lg:border-r lg:border-cafe lg:pl-[calc(var(--d)*100)]">
           <TituloWeb />
-          <p className="descripcion-web mt-[calc(var(--d)*34)] w-[calc(var(--d)*230)] text-[calc(var(--d)*16)] leading-[1.6] text-cafe">
-            {colecciones.descripcion.linea1} {colecciones.descripcion.linea2}{' '}
-            <strong className="font-bold">{colecciones.descripcion.resaltado}</strong>
+          {/* grid w-max: la línea más larga marca el ancho; "vale la" se alinea a su orilla derecha */}
+          <p className="descripcion-web mt-[calc(var(--d)*34)] grid w-max font-archivo text-[calc(var(--d)*16)] leading-[1.32] font-light text-cafe">
+            {registro.descripcionWeb.map(({ texto, resaltado, fila }, i) =>
+              fila ? (
+                <span key={i} className="flex justify-between">
+                  {fila.map((parte, j) => (
+                    <TextoDescripcion key={j} {...parte} />
+                  ))}
+                </span>
+              ) : (
+                <TextoDescripcion key={i} texto={texto} resaltado={resaltado} />
+              ),
+            )}
           </p>
           <EncabezadoTarjeta
             {...encabezado}
@@ -170,6 +179,11 @@ export default function Registro() {
   )
 }
 
+// Fragmento de la descripción de web: lo resaltado en Archivo Medium
+function TextoDescripcion({ texto, resaltado }) {
+  return resaltado ? <strong className="font-medium">{texto}</strong> : <span>{texto}</span>
+}
+
 // Título de web en dos líneas: "FAVORITOS" / "DEL   2026" (en negritas).
 // Usa las mismas clases que TituloFavoritos para animarse igual.
 function TituloWeb() {
@@ -195,6 +209,7 @@ const limpiarEspacios = (evento) => {
   evento.target.value = evento.target.value.trim()
 }
 
+// Título de la pregunta en Archivo Medium; subtexto en Archivo Light
 function Campo({ id, numero, etiqueta, descripcion, tipo }) {
   const idDescripcion = descripcion ? `${id}-descripcion` : undefined
   // text-base (16px) en los campos evita que el iPhone haga zoom al escribir
@@ -203,12 +218,12 @@ function Campo({ id, numero, etiqueta, descripcion, tipo }) {
 
   return (
     <div>
-      <label htmlFor={id} className="block text-[11px] leading-snug font-semibold lg:text-[calc(var(--d)*12.5)]">
+      <label htmlFor={id} className="block font-archivo text-[11px] leading-snug font-medium lg:text-[calc(var(--d)*12.5)]">
         {numero && `${numero}. `}
         {etiqueta}
       </label>
       {descripcion && (
-        <p id={idDescripcion} className={`mt-0.5 text-[9px] leading-snug lg:text-[calc(var(--d)*9.5)] ${numero ? 'pl-4 lg:pl-[calc(var(--d)*20)]' : ''}`}>
+        <p id={idDescripcion} className={`mt-0.5 font-archivo text-[9px] leading-snug font-light lg:text-[calc(var(--d)*9.5)] ${numero ? 'pl-4 lg:pl-[calc(var(--d)*20)]' : ''}`}>
           {descripcion}
         </p>
       )}
