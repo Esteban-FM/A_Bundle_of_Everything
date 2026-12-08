@@ -133,10 +133,10 @@ export default function Registro() {
         </aside>
 
         <form onSubmit={enviar} className="mt-12 flex w-full flex-col items-center lg:mt-[calc(var(--d)*12)] lg:w-max lg:items-end lg:pl-[calc(var(--d)*114)]">
-          {/* Celular: tarjeta rosa con papel amarillo detrás. Web: tarjeta azul
-              con el sello rojo en la esquina. Cae como un sello */}
+          {/* Papel amarillo detrás en celular y web. Celular: tarjeta rosa.
+              Web: tarjeta azul con el sello rojo en la esquina. Cae como un sello */}
           <div className="tarjeta relative w-[88%] max-w-sm lg:w-[calc(var(--d)*480)] lg:max-w-none">
-            <div aria-hidden="true" className="papel absolute inset-0 translate-x-1 translate-y-1.5 rotate-[1.2deg] bg-amarillo lg:hidden" />
+            <div aria-hidden="true" className="papel absolute inset-0 translate-x-1 translate-y-1.5 rotate-[1.2deg] bg-amarillo" />
 
             <div className="relative bg-rosa px-5 pt-6 pb-7 text-cafe lg:bg-azul-claro lg:px-[calc(var(--d)*40)] lg:pt-[calc(var(--d)*44)] lg:pb-[calc(var(--d)*50)]">
               <EncabezadoTarjeta {...encabezado} className="mx-auto mb-6 lg:hidden" />
