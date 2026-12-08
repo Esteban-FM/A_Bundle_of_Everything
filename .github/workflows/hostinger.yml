@@ -1,0 +1,57 @@
+# Publica el sitio REAL (abundleofeverything.com, en Hostinger).
+# NO se lanza solo con cada push: se lanza a mano cuando el cambio ya está
+# revisado en la vista previa de GitHub Pages:
+#   GitHub → pestaña Actions → "Publish to Hostinger" → botón "Run workflow".
+#
+# Construye el sitio (pnpm build) y sube dist/ por FTP. Solo sube lo que cambió.
+# Nunca toca api/config.php (las contraseñas de la base de datos, que se crea
+# a mano una sola vez en el servidor) ni la base de datos.
+#
+# Secretos necesarios (repo → Settings → Secrets and variables → Actions):
+#   FTP_SERVIDOR  host o IP de FTP (hPanel → Files → FTP Accounts)
+#   FTP_USUARIO   usuario de FTP
+#   FTP_CLAVE     contraseña de FTP
+name: Publish to Hostinger
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: hostinger
+  cancel-in-progress: false # nunca cortar una subida a la mitad
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: hostinger
+      url: https://abundleofeverything.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      # En Hostinger el sitio vive en la raíz del dominio y usa el backend real
+      - run: pnpm build
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_CLAVE }}
+          # Conexión cifrada (la contraseña no viaja en texto plano)
+          protocol: ftps
+          local-dir: ./dist/
+          # Carpeta del sitio en Hostinger. VERIFICAR al tener la cuenta FTP:
+          # suele ser public_html/ (si la cuenta FTP ya abre dentro de
+          # public_html, cambiar a ./)
+          server-dir: public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            api/config.php

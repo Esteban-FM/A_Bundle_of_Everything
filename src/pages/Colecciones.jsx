@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap, useGSAP } from '../lib/gsap'
 import { animarTituloFavoritos, reducirMovimiento } from '../lib/animaciones'
 import { colecciones } from '../data/colecciones'
-import { coleccionesEjemplo } from '../data/colecciones-ejemplo'
+import { obtenerColecciones } from '../lib/respuestas'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import TituloFavoritos from '../components/TituloFavoritos'
@@ -10,14 +10,28 @@ import CarruselColecciones from '../components/CarruselColecciones'
 import TarjetaAbierta from '../components/TarjetaAbierta'
 
 // Página final "Ver otras colecciones": carrusel con la colección de cada
-// persona. Por ahora con DATOS DE EJEMPLO; después vendrán de
-// src/data/respuestas.json (exportado de Supabase).
+// persona. Las colecciones se leen EN VIVO del backend (public/api/colecciones.php);
+// en desarrollo y en GitHub Pages se usan las de ejemplo (ver src/lib/respuestas.js).
+// Mientras cargan se ve una funda vacía que late; si fallan o no hay ninguna,
+// un mensaje en su lugar.
 export default function Colecciones() {
   const root = useRef(null)
   // Se activa cuando el carrusel terminó de entrar, para animar la funda central
   const [carruselListo, setCarruselListo] = useState(false)
   // Tarjeta abierta: { persona, color, tarjeta, sobre } o null
   const [abierta, setAbierta] = useState(null)
+  // null = cargando; [] = no hay ninguna; 'error' = no se pudieron leer
+  const [items, setItems] = useState(null)
+
+  useEffect(() => {
+    let vigente = true
+    obtenerColecciones()
+      .then((lista) => vigente && setItems(lista))
+      .catch(() => vigente && setItems('error'))
+    return () => {
+      vigente = false
+    }
+  }, [])
 
   useGSAP(
     () => {
@@ -66,12 +80,20 @@ export default function Colecciones() {
         <TituloFavoritos className="atenuable" />
 
         <div className="carrusel mt-10 w-full lg:mt-[calc(var(--d)*45)]">
-          <CarruselColecciones
-            items={coleccionesEjemplo}
-            activo={carruselListo}
-            pausado={abierta !== null}
-            onAbrir={abrir}
-          />
+          {Array.isArray(items) && items.length > 0 ? (
+            <CarruselColecciones items={items} activo={carruselListo} pausado={abierta !== null} onAbrir={abrir} />
+          ) : items === null ? (
+            // Cargando: silueta de la funda que late suavemente
+            <div
+              role="status"
+              aria-label={colecciones.cargando}
+              className="mx-auto aspect-[743.94/1029.5] w-[min(69vw,28rem)] animate-pulse rounded-sm bg-arena/25 lg:w-[min(34.5vw,calc((100svh-calc(var(--d)*300))*0.7226))]"
+            />
+          ) : (
+            <p role="status" className="mx-auto max-w-xs px-6 text-center font-archivo text-[12.5px] leading-snug font-medium text-cafe lg:max-w-none lg:text-[calc(var(--d)*14)]">
+              {items === 'error' ? colecciones.mensajes.error : colecciones.mensajes.vacio}
+            </p>
+          )}
         </div>
 
         {/* inline-grid: la primera línea define el ancho y la segunda se reparte en él */}

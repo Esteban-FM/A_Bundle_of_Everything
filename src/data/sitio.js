@@ -32,9 +32,9 @@ export const menuMovil = [
 export const footer = {
   social: 'Social',
   instagram,
-  // Aviso de privacidad: por ahora sin destino (decisión del cliente). Cuando
-  // exista el aviso legal, poner aquí su dirección en `href`.
-  privacidad: { label: 'Aviso de privacidad', href: null },
+  // Lleva a la página del aviso (vacía hasta tener el texto legal:
+  // src/data/privacidad.js). Con `href: null` se mostraría como texto sin enlace.
+  privacidad: { label: 'Aviso de privacidad', href: rutas.privacidad },
 }
 
 export const inicio = {

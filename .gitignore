@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Contraseñas de la base de datos (se crea en el servidor, nunca en git)
+public/api/config.php

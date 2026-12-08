@@ -34,6 +34,9 @@ jobs:
       - run: pnpm build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          # GitHub Pages no corre PHP: el formulario finge el envío y las
+          # colecciones son las de ejemplo (ver src/lib/respuestas.js)
+          VITE_API_SIMULADA: '1'
       # Páginas internas (/about, /colecciones…): GitHub Pages no las conoce y
       # respondería 404. Con una copia de index.html como 404.html, la app
       # carga igual y muestra la página correcta.

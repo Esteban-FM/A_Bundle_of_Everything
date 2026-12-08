@@ -4,6 +4,7 @@ import { reducirMovimiento } from '../lib/animaciones'
 import { guardarWhatsApp } from '../lib/respuestas'
 import { registro } from '../data/registro'
 import Boton from './Boton'
+import { MensajeError } from './MensajeError'
 
 // Tarjeta emergente después de "Compartir": pide el WhatsApp para avisar
 // cuando haya nuevas respuestas.
@@ -11,9 +12,11 @@ import Boton from './Boton'
 // - Se cierra con la X, tocando fuera de la tarjeta o con la tecla Esc.
 // - `onCerrar`: se cerró sin dejar número (X, fuera, Esc), al terminar la salida.
 // - `onEnviado`: se guardó el número, al terminar la salida.
-export default function PopupAviso({ abierto, nombre, onCerrar, onEnviado }) {
+// - Si falla al guardar, muestra un mensaje y deja intentar de nuevo.
+export default function PopupAviso({ abierto, nombre, coleccionId, onCerrar, onEnviado }) {
   const root = useRef(null)
   const [enviando, setEnviando] = useState(false)
+  const [error, setError] = useState(null)
   const textos = registro.popup
 
   const { contextSafe } = useGSAP(
@@ -73,10 +76,13 @@ export default function PopupAviso({ abierto, nombre, onCerrar, onEnviado }) {
     evento.preventDefault()
     const numero = new FormData(evento.currentTarget).get('whatsapp').replace(/\D/g, '')
     setEnviando(true)
+    setError(null)
     try {
       // En modo prueba (?probar-popup) no se guarda el número
-      if (nombre !== '(prueba)') await guardarWhatsApp({ numero, nombre })
+      if (nombre !== '(prueba)') await guardarWhatsApp({ numero, nombre, coleccionId })
       animarSalida(onEnviado)
+    } catch (e) {
+      setError(e.codigo === 'campos' ? 'whatsappCampos' : e.codigo === 'conexion' || e.codigo === 'limite' ? e.codigo : 'whatsappOtro')
     } finally {
       setEnviando(false)
     }
@@ -127,6 +133,7 @@ export default function PopupAviso({ abierto, nombre, onCerrar, onEnviado }) {
             placeholder={textos.placeholder}
             className="mt-3 h-11 w-full rounded-sm bg-white px-4 text-base tracking-wide text-cafe outline-none placeholder:text-arena focus-visible:ring-2 focus-visible:ring-cafe/40"
           />
+          <MensajeError codigo={error} className="mt-3 text-center text-[11px]" />
           <div className="mt-6 flex justify-center">
             <Boton label={textos.boton} ocupado={enviando} className="px-8 text-[12px] tracking-[0.2em]" />
           </div>

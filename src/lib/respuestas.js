@@ -1,17 +1,80 @@
-// Guardado de respuestas del formulario.
-// PROVISIONAL: aún no hay Supabase. Por ahora solo simula el envío
-// para poder probar la página. Se reemplazará por el insert a Supabase.
-export async function guardarRespuesta(datos) {
-  console.info('[provisional] respuesta que se guardaría:', datos)
-  await new Promise((r) => setTimeout(r, 600))
-  return { ok: true }
+// Conexión con el backend (archivos PHP de public/api/, en el hosting Hostinger).
+//
+// Modo simulado: en `pnpm dev` y en la vista previa de GitHub Pages
+// (VITE_API_SIMULADA=1) no hay PHP, así que se finge el envío y se muestran
+// las colecciones de ejemplo. En Hostinger se usa el backend real.
+// En desarrollo, abrir una página con ?probar-error simula una falla del
+// servidor para ver los mensajes de error.
+import { coleccionesEjemplo } from '../data/colecciones-ejemplo'
+
+const SIMULADA = import.meta.env.DEV || import.meta.env.VITE_API_SIMULADA === '1'
+const API = `${import.meta.env.BASE_URL}api/`
+const ESPERA_MAXIMA = 15000 // ms; si el servidor no responde, se avisa
+
+// Error con un código que el sitio sabe explicar (ver `mensajes` en
+// src/data/registro.js): 'conexion' | 'campos' | 'limite' | 'servidor'
+export class ErrorEnvio extends Error {
+  constructor(codigo) {
+    super(codigo)
+    this.codigo = codigo
+  }
 }
 
-// Guarda el WhatsApp de quien quiere que le avisen de nuevas respuestas.
-// PROVISIONAL: igual que arriba, se reemplazará por el insert a Supabase.
-// `numero` llega solo con dígitos (sin espacios ni guiones).
-export async function guardarWhatsApp({ numero, nombre }) {
-  console.info('[provisional] WhatsApp que se guardaría:', { numero, nombre })
+async function simular(resultado) {
   await new Promise((r) => setTimeout(r, 600))
-  return { ok: true }
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('probar-error')) {
+    throw new ErrorEnvio('servidor')
+  }
+  return resultado
+}
+
+async function llamar(archivo, opciones = {}) {
+  let respuesta
+  try {
+    respuesta = await fetch(API + archivo, { ...opciones, signal: AbortSignal.timeout(ESPERA_MAXIMA) })
+  } catch {
+    // Sin internet, o el servidor tardó demasiado
+    throw new ErrorEnvio('conexion')
+  }
+  const datos = await respuesta.json().catch(() => null)
+  if (!respuesta.ok || !datos?.ok) {
+    const codigo = datos?.error
+    throw new ErrorEnvio(['campos', 'limite'].includes(codigo) ? codigo : 'servidor')
+  }
+  return datos
+}
+
+const enviarJson = (archivo, cuerpo) =>
+  llamar(archivo, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(cuerpo),
+  })
+
+// Guarda la colección (nombre + 10 respuestas + campo trampa `sitio_web`).
+// Devuelve el id de la colección, que luego enlaza el WhatsApp.
+export async function guardarRespuesta(datos) {
+  if (SIMULADA) {
+    console.info('[simulado] colección que se guardaría:', datos)
+    return simular(null)
+  }
+  const { id } = await enviarJson('guardar.php', datos)
+  return id
+}
+
+// Guarda el WhatsApp de quien quiere que le avisen de nuevas colecciones.
+// `numero` llega solo con dígitos (sin espacios ni guiones).
+export async function guardarWhatsApp({ numero, nombre, coleccionId }) {
+  if (SIMULADA) {
+    console.info('[simulado] WhatsApp que se guardaría:', { numero, nombre, coleccionId })
+    return simular(undefined)
+  }
+  await enviarJson('whatsapp.php', { numero, nombre, coleccionId })
+}
+
+// Colecciones visibles: [{ id, nombre, respuestas: { libro, … } }]
+export async function obtenerColecciones() {
+  if (SIMULADA) return simular(coleccionesEjemplo)
+  const { colecciones } = await llamar('colecciones.php')
+  return colecciones
 }

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { gsap, useGSAP } from '../lib/gsap'
 import { animarLittleThings, animarTituloFavoritos, crearEstampado, reducirMovimiento } from '../lib/animaciones'
 import { guardarRespuesta } from '../lib/respuestas'
+import { MensajeError } from '../components/MensajeError'
 import { registro } from '../data/registro'
 import { tituloFavoritos } from '../data/sitio'
 import selloWebUrl from '../assets/Svg/Sello_4.svg'
@@ -29,15 +30,17 @@ export default function Registro() {
   const root = useRef(null)
   const navigate = useNavigate()
   const [enviando, setEnviando] = useState(false)
-  // Nombre de quien acaba de compartir; si existe, se muestra la tarjeta de aviso
+  // Quien acaba de compartir: { nombre, coleccionId }; si existe, se muestra la tarjeta de aviso
   const [compartido, setCompartido] = useState(null)
+  // Código del error al compartir (ver registro.mensajes) o null
+  const [error, setError] = useState(null)
 
   // Atajo de prueba SOLO en desarrollo (pnpm dev): abrir la página con
   // ?probar-popup muestra la tarjeta de aviso sin llenar ni guardar nada.
   // En el sitio publicado (pnpm build) este bloque no existe.
   useEffect(() => {
     if (!import.meta.env.DEV || !new URLSearchParams(window.location.search).has('probar-popup')) return
-    const espera = setTimeout(() => setCompartido('(prueba)'), 3500)
+    const espera = setTimeout(() => setCompartido({ nombre: '(prueba)', coleccionId: null }), 3500)
     return () => clearTimeout(espera)
   }, [])
 
@@ -88,11 +91,15 @@ export default function Registro() {
     )
     const formulario = evento.currentTarget
     setEnviando(true)
+    setError(null)
     try {
-      await guardarRespuesta(datos)
+      const coleccionId = await guardarRespuesta(datos)
       // Se vacía el formulario para que no se comparta dos veces
       formulario.reset()
-      setCompartido(datos.nombre)
+      setCompartido({ nombre: datos.nombre, coleccionId })
+    } catch (e) {
+      // Las respuestas NO se borran: la persona puede intentar de nuevo
+      setError(e.codigo ?? 'servidor')
     } finally {
       setEnviando(false)
     }
@@ -146,6 +153,13 @@ export default function Registro() {
                   <Campo key={campo.id} {...campo} />
                 ))}
               </div>
+
+              {/* Campo trampa contra robots: invisible para las personas (y para
+                  lectores de pantalla); si llega lleno, el servidor no guarda nada */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label htmlFor="sitio_web">No llenar este campo</label>
+                <input id="sitio_web" name="sitio_web" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
             </div>
 
             <img
@@ -155,6 +169,11 @@ export default function Registro() {
               className="sello-web pointer-events-none absolute top-[calc(var(--d)*6)] -right-[calc(var(--d)*30)] hidden w-[calc(var(--d)*78)] select-none lg:block"
             />
           </div>
+
+          <MensajeError
+            codigo={error}
+            className="mt-6 w-[88%] max-w-sm text-center lg:mt-[calc(var(--d)*20)] lg:w-[calc(var(--d)*480)] lg:text-[calc(var(--d)*12)]"
+          />
 
           <div className="boton-enviar mt-8 lg:mt-[calc(var(--d)*24)] lg:mr-[calc(var(--d)*10)]">
             <Boton
@@ -170,7 +189,8 @@ export default function Registro() {
 
       <PopupAviso
         abierto={compartido !== null}
-        nombre={compartido}
+        nombre={compartido?.nombre}
+        coleccionId={compartido?.coleccionId}
         onCerrar={() => setCompartido(null)}
         // Después de dejar su número, la persona regresa al Inicio
         onEnviado={() => navigate(rutas.inicio)}
@@ -202,6 +222,8 @@ function TituloWeb() {
   )
 }
 
+// Límites de largo: 40 letras el nombre y 600 cada respuesta (los mismos que
+// revisa el servidor en public/api/comun.php).
 // Todas las preguntas son obligatorias (required). Al salir de un campo se le
 // quitan los espacios sobrantes: así un campo con solo espacios cuenta como
 // vacío y el navegador no deja compartir hasta que se conteste.
@@ -228,9 +250,9 @@ function Campo({ id, numero, etiqueta, descripcion, tipo }) {
         </p>
       )}
       {tipo === 'area' ? (
-        <textarea id={id} name={id} rows={1} required onBlur={limpiarEspacios} aria-describedby={idDescripcion} className={`${estiloCampo} h-11 resize-none py-2.5 leading-6 lg:h-[calc(var(--d)*70)]`} />
+        <textarea id={id} name={id} rows={1} required maxLength={600} onBlur={limpiarEspacios} aria-describedby={idDescripcion} className={`${estiloCampo} h-11 resize-none py-2.5 leading-6 lg:h-[calc(var(--d)*70)]`} />
       ) : (
-        <input id={id} name={id} type="text" required onBlur={limpiarEspacios} autoComplete="name" aria-describedby={idDescripcion} className={`${estiloCampo} h-7 py-0 lg:h-[calc(var(--d)*30)]`} />
+        <input id={id} name={id} type="text" required maxLength={40} onBlur={limpiarEspacios} autoComplete="name" aria-describedby={idDescripcion} className={`${estiloCampo} h-7 py-0 lg:h-[calc(var(--d)*30)]`} />
       )}
     </div>
   )

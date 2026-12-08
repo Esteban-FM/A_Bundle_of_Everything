@@ -4,6 +4,7 @@ import Inicio from './pages/Inicio'
 import Registro from './pages/Registro'
 import Colecciones from './pages/Colecciones'
 import About from './pages/About'
+import Privacidad from './pages/Privacidad'
 import { rutas } from './data/rutas'
 
 // Al cambiar de página, empezar siempre desde arriba (si no, el navegador
@@ -27,6 +28,7 @@ export default function App() {
         <Route path={rutas.registro} element={<Registro />} />
         <Route path={rutas.colecciones} element={<Colecciones />} />
         <Route path={rutas.about} element={<About />} />
+        <Route path={rutas.privacidad} element={<Privacidad />} />
         {/* Cualquier dirección que no exista (o una vieja) regresa al Inicio */}
         <Route path="*" element={<Navigate to={rutas.inicio} replace />} />
       </Routes>
