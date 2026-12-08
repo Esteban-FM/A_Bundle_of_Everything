@@ -1,14 +1,17 @@
+import { Link } from 'react-router'
+import { rutas } from '../data/rutas'
+
 export default function Header({ className = '' }) {
   return (
     <header className={`flex items-start justify-between px-6 pt-7 ${className}`}>
       {/* Logo de dos líneas: "A" y "BUNDLE" se separan al ancho de "OF EVERYTHING" */}
-      <a href="#" aria-label="A Bundle of Everything" className="inline-grid text-[9px] leading-tight font-bold tracking-[0.06em] uppercase">
+      <Link to={rutas.inicio} aria-label="A Bundle of Everything" className="inline-grid text-[9px] leading-tight font-bold tracking-[0.06em] uppercase">
         <span className="flex justify-between" aria-hidden="true">
           <span>A</span>
           <span>Bundle</span>
         </span>
         <span aria-hidden="true">Of Everything</span>
-      </a>
+      </Link>
 
       {/* Menú: pendiente definir su contenido */}
       <button type="button" aria-label="Abrir menú" className="-m-2 p-2">

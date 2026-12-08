@@ -1,3 +1,5 @@
+import { rutas } from './rutas'
+
 // Contenido del sitio. Editar textos y enlaces aquí, no en los componentes.
 // Los href en '#' son provisionales hasta tener las URLs reales.
 
@@ -33,8 +35,10 @@ export const preRegistro = {
     'lecturas y',
     'descubrimientos.',
   ],
+  // habilitado: false → el botón se muestra atenuado y no responde.
+  // "Ver otras colecciones" se habilita cuando ya haya registros de varias personas.
   botones: [
-    { label: 'Crear mi colección', href: '#crear', variante: 'claro' },
-    { label: 'Ver otras colecciones', href: '#colecciones', variante: 'oscuro' },
+    { label: 'Crear mi colección', href: rutas.registro, variante: 'claro', habilitado: true },
+    { label: 'Ver otras colecciones', href: rutas.colecciones, variante: 'oscuro', habilitado: false },
   ],
 }
