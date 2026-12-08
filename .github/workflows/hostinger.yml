@@ -3,14 +3,18 @@
 # revisado en la vista previa de GitHub Pages:
 #   GitHub → pestaña Actions → "Publish to Hostinger" → botón "Run workflow".
 #
-# Construye el sitio (pnpm build) y sube dist/ por FTP. Solo sube lo que cambió.
-# Nunca toca api/config.php (las contraseñas de la base de datos, que se crea
-# a mano una sola vez en el servidor) ni la base de datos.
+# Construye el sitio (pnpm build), crea api/config.php con los datos de la
+# base de datos y sube dist/ por FTP. Solo sube lo que cambió. Nunca toca la
+# base de datos (las respuestas guardadas siguen intactas).
 #
 # Secretos necesarios (repo → Settings → Secrets and variables → Actions):
 #   FTP_SERVIDOR  host o IP de FTP (hPanel → Files → FTP Accounts)
 #   FTP_USUARIO   usuario de FTP
 #   FTP_CLAVE     contraseña de FTP
+#   DB_NOMBRE     nombre de la base de datos (u787233747_bundle)
+#   DB_USUARIO    usuario de la base de datos (u787233747_bundle)
+#   DB_CLAVE      contraseña de la base de datos
+#   SAL           texto largo al azar (para la huella anti-spam; no cambiarlo)
 name: Publish to Hostinger
 
 on:
@@ -39,19 +43,40 @@ jobs:
       - run: pnpm lint
       # En Hostinger el sitio vive en la raíz del dominio y usa el backend real
       - run: pnpm build
+      # config.php con las contraseñas: se escribe aquí, desde los secretos, y
+      # nunca queda en el repositorio. var_export escapa cualquier carácter
+      # especial de las contraseñas. El host es localhost porque el PHP corre
+      # en el mismo servidor que MySQL (si fallara, probar srv743.hstgr.io).
+      - name: Crear api/config.php
+        env:
+          DB_NOMBRE: ${{ secrets.DB_NOMBRE }}
+          DB_USUARIO: ${{ secrets.DB_USUARIO }}
+          DB_CLAVE: ${{ secrets.DB_CLAVE }}
+          SAL: ${{ secrets.SAL }}
+        run: |
+          for v in DB_NOMBRE DB_USUARIO DB_CLAVE SAL; do
+            [ -n "${!v}" ] || { echo "Falta el secreto $v"; exit 1; }
+          done
+          php -r '
+            $c = ["db_host" => "localhost", "db_nombre" => getenv("DB_NOMBRE"),
+                  "db_usuario" => getenv("DB_USUARIO"), "db_clave" => getenv("DB_CLAVE"),
+                  "sal" => getenv("SAL")];
+            file_put_contents("dist/api/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");
+          '
+          php -l dist/api/config.php
       - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVIDOR }}
           username: ${{ secrets.FTP_USUARIO }}
           password: ${{ secrets.FTP_CLAVE }}
-          # Conexión cifrada (la contraseña no viaja en texto plano)
+          # Conexión cifrada (la contraseña no viaja en texto plano).
+          # Si Hostinger la rechazara, cambiar a: ftp
           protocol: ftps
           local-dir: ./dist/
-          # Carpeta del sitio en Hostinger. VERIFICAR al tener la cuenta FTP:
-          # suele ser public_html/ (si la cuenta FTP ya abre dentro de
-          # public_html, cambiar a ./)
-          server-dir: public_html/
+          # La cuenta FTP de publicación (no la principal) está limitada a la
+          # carpeta public_html de este dominio, así que ya abre dentro de ella
+          server-dir: ./
           exclude: |
             **/.git*
             **/.git*/**
-            api/config.php
+            api/config.example.php

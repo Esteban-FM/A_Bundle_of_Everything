@@ -1,8 +1,7 @@
 <?php
-// PLANTILLA de configuración. El archivo real es `config.php` (misma carpeta),
-// que NO se sube a GitHub: lo crea la publicación automática con los
-// "secretos" del repositorio, o se crea a mano en el Administrador de
-// archivos de Hostinger copiando esta plantilla y llenando los datos.
+// PLANTILLA de configuración (solo referencia). El archivo real es `config.php`
+// (misma carpeta), que NO está en GitHub: lo crea la publicación a Hostinger
+// (.github/workflows/hostinger.yml) con los "secretos" del repositorio.
 // El .htaccess impide que estos archivos se descarguen desde el navegador.
 
 return [
