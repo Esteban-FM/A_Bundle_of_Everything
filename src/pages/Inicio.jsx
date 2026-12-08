@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../lib/gsap'
-import { crearEstampado } from '../lib/animaciones'
+import { crearEstampado, reducirMovimiento } from '../lib/animaciones'
 import { inicio, marca, preRegistro } from '../data/sitio'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
@@ -25,8 +25,19 @@ export default function Inicio() {
 
   useGSAP(
     () => {
-      // Entrada al cargar la página
-      gsap.from('.intro-item', { autoAlpha: 0, y: 16, duration: 0.9, stagger: 0.15, ease: 'power2.out' })
+      // Entrada al cargar la página. "A BUNDLE OF EVERYTHING" espera a que
+      // aparezca todo lo demás y luego entra palabra por palabra con un
+      // fundido desfasado (en celular y en web).
+      gsap
+        .timeline()
+        .from('.intro-item:not(.intro-lema)', { autoAlpha: 0, y: 16, duration: 0.9, stagger: 0.15, ease: 'power2.out' })
+        .from(
+          '.palabra-lema',
+          reducirMovimiento()
+            ? { autoAlpha: 0, duration: 0.6 }
+            : { autoAlpha: 0, y: 10, filter: 'blur(4px)', duration: 0.8, stagger: 0.3, ease: 'power2.out' },
+          '+=0.15',
+        )
 
       // Sello: se estampa cuando el Pre-registro terminó de aparecer.
       // Va aparte del scrub para que el "golpe" siempre tenga la misma fuerza.
@@ -81,8 +92,17 @@ export default function Inicio() {
           aria-hidden="true"
           className="intro-item hidden h-[calc(var(--d)*356)] w-[calc(var(--d)*648)] bg-cafe lg:block"
         />
-        <p className="intro-item text-[11px] tracking-[0.32em] uppercase lg:text-[calc(var(--d)*27)] lg:tracking-[0.3em]">
-          {inicio.lema}
+        {/* Cada palabra va en su propio span para el fundido desfasado */}
+        <p
+          aria-label={inicio.lema}
+          className="intro-item intro-lema text-[11px] tracking-[0.32em] uppercase lg:text-[calc(var(--d)*27)] lg:tracking-[0.3em]"
+        >
+          {inicio.lema.split(' ').map((palabra, i) => (
+            <span key={i} aria-hidden="true">
+              {i > 0 && ' '}
+              <span className="palabra-lema inline-block">{palabra}</span>
+            </span>
+          ))}
         </p>
       </div>
 
