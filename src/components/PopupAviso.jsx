@@ -1,17 +1,17 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { gsap, useGSAP } from '../lib/gsap'
 import { reducirMovimiento } from '../lib/animaciones'
-import { guardarWhatsApp } from '../lib/respuestas'
+import { guardarCorreo } from '../lib/respuestas'
 import { registro } from '../data/registro'
 import Boton from './Boton'
 import { MensajeError } from './MensajeError'
 
-// Tarjeta emergente después de "Compartir": pide el WhatsApp para avisar
+// Tarjeta emergente después de "Compartir": pide el correo para avisar
 // cuando haya nuevas respuestas.
 // - Entra rodando desde la izquierda (rollIn) y sale rodando hacia la derecha.
 // - Se cierra con la X, tocando fuera de la tarjeta o con la tecla Esc.
-// - `onCerrar`: se cerró sin dejar número (X, fuera, Esc), al terminar la salida.
-// - `onEnviado`: se guardó el número, al terminar la salida.
+// - `onCerrar`: se cerró sin dejar correo (X, fuera, Esc), al terminar la salida.
+// - `onEnviado`: se guardó el correo, al terminar la salida.
 // - Si falla al guardar, muestra un mensaje y deja intentar de nuevo.
 export default function PopupAviso({ abierto, nombre, coleccionId, onCerrar, onEnviado }) {
   const root = useRef(null)
@@ -33,7 +33,7 @@ export default function PopupAviso({ abierto, nombre, coleccionId, onCerrar, onE
           rotation: 0,
           duration: suave ? 0.4 : 0.9,
           ease: 'power3.out',
-          // Al terminar de rodar, el cursor queda listo en el campo del número
+          // Al terminar de rodar, el cursor queda listo en el campo del correo
           onComplete: () => root.current?.querySelector('input')?.focus({ preventScroll: true }),
         },
       )
@@ -74,15 +74,15 @@ export default function PopupAviso({ abierto, nombre, coleccionId, onCerrar, onE
 
   async function avisarme(evento) {
     evento.preventDefault()
-    const numero = new FormData(evento.currentTarget).get('whatsapp').replace(/\D/g, '')
+    const correo = new FormData(evento.currentTarget).get('correo').trim()
     setEnviando(true)
     setError(null)
     try {
-      // En modo prueba (?probar-popup) no se guarda el número
-      if (nombre !== '(prueba)') await guardarWhatsApp({ numero, nombre, coleccionId })
+      // En modo prueba (?probar-popup) no se guarda el correo
+      if (nombre !== '(prueba)') await guardarCorreo({ correo, nombre, coleccionId })
       animarSalida(onEnviado)
     } catch (e) {
-      setError(e.codigo === 'campos' ? 'whatsappCampos' : e.codigo === 'conexion' || e.codigo === 'limite' ? e.codigo : 'whatsappOtro')
+      setError(e.codigo === 'campos' ? 'correoCampos' : e.codigo === 'conexion' || e.codigo === 'limite' ? e.codigo : 'correoOtro')
     } finally {
       setEnviando(false)
     }
@@ -118,20 +118,20 @@ export default function PopupAviso({ abierto, nombre, coleccionId, onCerrar, onE
         </h2>
 
         <form onSubmit={avisarme} className="mt-5">
-          <label htmlFor="whatsapp" id="popup-descripcion" className="block text-justify text-[12px] leading-snug text-cafe">
+          <label htmlFor="correo" id="popup-descripcion" className="block text-justify text-[12px] leading-snug text-cafe">
             {textos.descripcion}
           </label>
           <input
-            id="whatsapp"
-            name="whatsapp"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
+            id="correo"
+            name="correo"
+            type="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck="false"
             required
-            // Entre 10 y 15 dígitos; se permiten espacios, guiones, paréntesis y "+"
-            pattern="^\+?[\d\s\-\(\)]{10,20}$"
+            maxLength={254}
             placeholder={textos.placeholder}
-            className="mt-3 h-11 w-full rounded-sm bg-white px-4 text-base tracking-wide text-cafe outline-none placeholder:text-arena focus-visible:ring-2 focus-visible:ring-cafe/40"
+            className="mt-3 h-11 w-full rounded-sm bg-white px-4 text-base text-cafe outline-none placeholder:text-arena focus-visible:ring-2 focus-visible:ring-cafe/40"
           />
           <MensajeError codigo={error} className="mt-3 text-center text-[11px]" />
           <div className="mt-6 flex justify-center">

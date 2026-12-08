@@ -106,23 +106,22 @@ export const registro = {
   // Tarjeta emergente que aparece después de "Compartir"
   popup: {
     titulo: { resaltado: 'More favorites', resto: 'are coming!' },
-    // PROVISIONAL: adaptado del diseño (que pedía correo). Confirmar texto final.
-    descripcion: 'Déjanos tu WhatsApp y te avisaremos cuando haya nuevas respuestas para descubrir.',
-    // PROVISIONAL: número de ejemplo. Confirmar formato/país (¿México, 10 dígitos?).
-    placeholder: '55 1234 5678',
+    // PROVISIONAL: confirmar texto final con el cliente.
+    descripcion: 'Déjanos tu correo y te avisaremos cuando haya nuevas respuestas para descubrir.',
+    placeholder: 'tucorreo@ejemplo.com',
     boton: 'Avisarme',
     cerrar: 'Cerrar',
   },
 
-  // Mensajes cuando algo falla al compartir o al dejar el WhatsApp.
+  // Mensajes cuando algo falla al compartir o al dejar el correo.
   // PROVISIONALES: confirmar el texto final con el cliente.
   mensajes: {
     conexion: 'No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo; tus respuestas siguen aquí.',
     servidor: 'Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento; tus respuestas siguen aquí.',
     campos: 'Revisa que todas las preguntas tengan respuesta e inténtalo de nuevo.',
     limite: 'Ya recibimos muchos envíos desde esta conexión. Inténtalo de nuevo más tarde.',
-    // Tarjeta de WhatsApp (ahí no hay respuestas que conservar)
-    whatsappCampos: 'Revisa el número: deben ser de 10 a 15 dígitos.',
-    whatsappOtro: 'No pudimos guardar tu número. Inténtalo de nuevo.',
+    // Tarjeta del correo (ahí no hay respuestas que conservar)
+    correoCampos: 'Revisa tu correo: parece que le falta algo (ej. tucorreo@ejemplo.com).',
+    correoOtro: 'No pudimos guardar tu correo. Inténtalo de nuevo.',
   },
 }

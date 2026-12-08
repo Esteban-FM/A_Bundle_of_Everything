@@ -1,6 +1,6 @@
 <?php
 // Entrega las colecciones visibles para la página "Ver otras colecciones".
-// Solo nombre y respuestas: los WhatsApp nunca salen de aquí.
+// Solo nombre y respuestas: los correos nunca salen de aquí.
 // Responde: { ok: true, colecciones: [ { id, nombre, respuestas: { libro, … } } ] }
 
 declare(strict_types=1);

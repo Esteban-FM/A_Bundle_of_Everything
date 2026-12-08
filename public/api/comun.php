@@ -1,5 +1,5 @@
 <?php
-// Funciones que comparten guardar.php, whatsapp.php y colecciones.php.
+// Funciones que comparten guardar.php, correo.php y colecciones.php.
 // Por sí solo no hace nada (abrirlo en el navegador da una página vacía).
 
 declare(strict_types=1);
@@ -14,11 +14,12 @@ const PREGUNTAS = [
 // Límites (los mismos que tiene el formulario con maxLength)
 const MAX_NOMBRE = 40;
 const MAX_RESPUESTA = 600;
+const MAX_CORREO = 254; // el máximo que permite el estándar de correo
 
 // Contra spam: envíos permitidos por conexión a internet en una hora.
 // Es por red, no por aparato: todos los que comparten un mismo Wi-Fi (casa,
 // oficina, evento) cuentan juntos, por eso el margen es amplio.
-const LIMITE_POR_HORA = ['coleccion' => 30, 'whatsapp' => 30];
+const LIMITE_POR_HORA = ['coleccion' => 30, 'correo' => 30];
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');

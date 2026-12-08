@@ -52,7 +52,7 @@ const enviarJson = (archivo, cuerpo) =>
   })
 
 // Guarda la colección (nombre + 10 respuestas + campo trampa `sitio_web`).
-// Devuelve el id de la colección, que luego enlaza el WhatsApp.
+// Devuelve el id de la colección, que luego enlaza el correo.
 export async function guardarRespuesta(datos) {
   if (SIMULADA) {
     console.info('[simulado] colección que se guardaría:', datos)
@@ -62,14 +62,13 @@ export async function guardarRespuesta(datos) {
   return id
 }
 
-// Guarda el WhatsApp de quien quiere que le avisen de nuevas colecciones.
-// `numero` llega solo con dígitos (sin espacios ni guiones).
-export async function guardarWhatsApp({ numero, nombre, coleccionId }) {
+// Guarda el correo de quien quiere que le avisen de nuevas respuestas.
+export async function guardarCorreo({ correo, nombre, coleccionId }) {
   if (SIMULADA) {
-    console.info('[simulado] WhatsApp que se guardaría:', { numero, nombre, coleccionId })
+    console.info('[simulado] correo que se guardaría:', { correo, nombre, coleccionId })
     return simular(undefined)
   }
-  await enviarJson('whatsapp.php', { numero, nombre, coleccionId })
+  await enviarJson('correo.php', { correo, nombre, coleccionId })
 }
 
 // Colecciones visibles: [{ id, nombre, respuestas: { libro, … } }]
