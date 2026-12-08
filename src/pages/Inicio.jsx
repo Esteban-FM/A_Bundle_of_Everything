@@ -9,7 +9,7 @@ import TituloApilado from '../components/TituloApilado'
 import TextoJustificado from '../components/TextoJustificado'
 import IntroVideo from '../components/IntroVideo'
 import Boton from '../components/Boton'
-import animPrincipal from '../assets/Video/Anim_P.mov'
+import animPrincipal from '../assets/Video/Anim_P.mp4'
 
 // Pantalla de Inicio → (fade al hacer scroll) → Pre-registro.
 // La sección se queda fija mientras dura el scroll de la transición.
@@ -83,14 +83,14 @@ export default function Inicio() {
   return (
     <section ref={root} className="relative h-svh overflow-hidden bg-crema">
       {/* Capa 1: Inicio */}
-      <div className="capa-intro absolute inset-0 flex flex-col items-center justify-center gap-14 pb-16 lg:justify-start lg:gap-[calc(var(--d)*36)] lg:pt-[calc(var(--d)*162)] lg:pb-0">
+      <div className="capa-intro absolute inset-0 flex flex-col items-center justify-center gap-14 pb-16 lg:justify-start lg:gap-[calc(var(--d)*30)] lg:pt-[calc(var(--d)*125)] lg:pb-0">
         {/* Tamaño del video: w-[..%] = ancho en el celular; max-w-.. = tope en pantallas grandes */}
-        <IntroVideo src={animPrincipal} className="intro-item aspect-[384/471] w-[75%] max-w-100 lg:hidden" />
-        {/* Web: la animación horizontal aún no existe. Bloque café reservado
-            (648 × 356 en el diseño); cambiarlo por el video cuando esté */}
-        <div
-          aria-hidden="true"
-          className="intro-item hidden h-[calc(var(--d)*356)] w-[calc(var(--d)*648)] bg-cafe lg:block"
+        {/* Mismo video en celular y web (es vertical, 1156 × 1402).
+            Celular: 75% del ancho. Web: 420px de alto (del diseño web), el
+            ancho sale de la proporción del video */}
+        <IntroVideo
+          src={animPrincipal}
+          className="intro-item aspect-[1156/1402] w-[75%] max-w-100 lg:h-[calc(var(--d)*420)] lg:w-auto lg:max-w-none"
         />
         {/* Cada palabra va en su propio span para el fundido desfasado */}
         <p
