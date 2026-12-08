@@ -1,13 +1,31 @@
 import { rutas } from './rutas'
 
 // Contenido del sitio. Editar textos y enlaces aquí, no en los componentes.
-// Los href en '#' son provisionales hasta tener las URLs reales.
 
 export const marca = 'A Bundle of Everything'
 
+const instagram = { label: 'Instagram', href: 'https://www.instagram.com/abundleof_/' }
+
+// "Favoritos 2026" sigue la misma regla que "Ver otras colecciones": activo
+// solo en desarrollo hasta que haya registros de varias personas.
+const about = { label: 'About', href: rutas.privacidad, habilitado: true }
+const favoritos = { label: 'Favoritos 2026', href: rutas.colecciones, habilitado: import.meta.env.DEV }
+
+// Menú de arriba en web
+export const menu = [about, favoritos]
+
+// Menú hamburguesa en celular, en este orden.
+// `externo: true` → se abre en otra pestaña.
+export const menuMovil = [
+  { label: 'Inicio', href: rutas.inicio, habilitado: true },
+  about,
+  { ...instagram, habilitado: true, externo: true },
+  favoritos,
+]
+
 export const footer = {
   social: 'Social',
-  instagram: { label: 'Instagram', href: '#' },
+  instagram,
   privacidad: { label: 'Aviso de privacidad', href: rutas.privacidad },
 }
 

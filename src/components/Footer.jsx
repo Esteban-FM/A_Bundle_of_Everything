@@ -1,18 +1,20 @@
 import { Link } from 'react-router'
 import { footer } from '../data/sitio'
 
+// En web, "Aviso de privacidad" se alinea a la mitad de la página, como en el diseño.
 export default function Footer({ className = '' }) {
   return (
     <footer
-      className={`flex items-center justify-between px-8 pb-8 text-[9px] tracking-[0.08em] text-tinta uppercase ${className}`}
+      className={`flex items-center justify-between px-8 pb-8 text-[9px] tracking-[0.08em] text-tinta uppercase lg:grid lg:grid-cols-[calc(var(--d)*418)_1fr] lg:px-[calc(var(--d)*84)] lg:pb-[calc(var(--d)*38)] lg:text-[calc(var(--d)*11)] lg:text-cafe ${className}`}
     >
-      <div className="flex gap-4">
+      <div className="flex gap-4 lg:gap-[calc(var(--d)*28)]">
         <span>{footer.social}</span>
-        <a href={footer.instagram.href} className="font-bold">
+        {/* Se abre en otra pestaña para no sacar a la persona del sitio */}
+        <a href={footer.instagram.href} target="_blank" rel="noopener noreferrer" className="font-bold transition-opacity hover:opacity-60">
           {footer.instagram.label}
         </a>
       </div>
-      <Link to={footer.privacidad.href} className="font-bold">
+      <Link to={footer.privacidad.href} className="font-bold transition-opacity hover:opacity-60">
         {footer.privacidad.label}
       </Link>
     </footer>

@@ -128,7 +128,7 @@ export default function PopupAviso({ abierto, nombre, onCerrar, onEnviado }) {
             className="mt-3 h-11 w-full rounded-sm bg-white px-4 text-base tracking-wide text-cafe outline-none placeholder:text-arena focus-visible:ring-2 focus-visible:ring-cafe/40"
           />
           <div className="mt-6 flex justify-center">
-            <Boton label={textos.boton} ocupado={enviando} className="px-10 text-[12px] tracking-[0.2em]" />
+            <Boton label={textos.boton} ocupado={enviando} className="px-8 text-[12px] tracking-[0.2em]" />
           </div>
         </form>
       </div>

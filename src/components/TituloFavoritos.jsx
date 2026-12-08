@@ -6,7 +6,7 @@ export default function TituloFavoritos({ className = '' }) {
   return (
     <h1
       aria-label={`${tituloFavoritos.izquierda} ${tituloFavoritos.derecha}`}
-      className={`flex w-[78%] max-w-sm justify-between text-[15px] font-bold tracking-[0.3em] text-tinta uppercase ${className}`}
+      className={`flex w-[78%] max-w-sm justify-between text-[15px] font-bold tracking-[0.3em] text-tinta uppercase lg:w-[calc(var(--d)*450)] lg:max-w-none lg:text-[calc(var(--d)*24)] ${className}`}
     >
       <span aria-hidden="true" className="titulo-izq">{tituloFavoritos.izquierda}</span>
       <span aria-hidden="true" className="titulo-der">{tituloFavoritos.derecha}</span>

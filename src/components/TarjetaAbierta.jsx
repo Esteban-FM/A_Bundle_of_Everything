@@ -122,9 +122,9 @@ export default function TarjetaAbierta({ persona, color, tarjeta, sobre, atenuar
       onClick={(e) => e.target === e.currentTarget && cerrar()}
       className="fixed inset-0 z-50 overflow-y-auto overscroll-contain"
     >
-      <div className="pointer-events-none flex min-h-full justify-center pt-[19svh] pb-16" onClick={cerrar}>
+      <div className="pointer-events-none flex min-h-full justify-center pt-[19svh] pb-16 lg:pt-[calc(var(--d)*110)]" onClick={cerrar}>
         {/* 96vw: casi de orilla a orilla, para que se lea cómodo en el celular */}
-        <div className="pointer-events-auto relative h-max w-[96vw] max-w-lg" onClick={(e) => e.stopPropagation()}>
+        <div className="pointer-events-auto relative h-max w-[96vw] max-w-lg lg:w-[calc(var(--d)*520)] lg:max-w-none" onClick={(e) => e.stopPropagation()}>
           <button
             type="button"
             onClick={cerrar}

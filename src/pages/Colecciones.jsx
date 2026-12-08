@@ -62,10 +62,10 @@ export default function Colecciones() {
     <div ref={root} className="flex min-h-svh flex-col overflow-x-hidden bg-crema">
       <Header className="fade-suave" />
 
-      <main className="flex flex-1 flex-col items-center pt-14 pb-10">
+      <main className="flex flex-1 flex-col items-center pt-14 pb-10 lg:pt-[calc(var(--d)*45)] lg:pb-[calc(var(--d)*40)]">
         <TituloFavoritos className="atenuable" />
 
-        <div className="carrusel mt-10 w-full">
+        <div className="carrusel mt-10 w-full lg:mt-[calc(var(--d)*45)]">
           <CarruselColecciones
             items={coleccionesEjemplo}
             activo={carruselListo}
@@ -75,7 +75,8 @@ export default function Colecciones() {
         </div>
 
         {/* inline-grid: la primera línea define el ancho y la segunda se reparte en él */}
-        <p className="descripcion atenuable mt-12 inline-grid text-[12.5px] leading-snug text-cafe">
+        {/* En web no va (el diseño no la muestra) */}
+        <p className="descripcion atenuable mt-12 inline-grid lg:hidden text-[12.5px] leading-snug text-cafe">
           <span>{descripcion.linea1}</span>
           <span className="flex justify-between gap-4">
             <span>{descripcion.linea2}</span>

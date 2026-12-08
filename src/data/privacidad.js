@@ -3,7 +3,8 @@
 // legal. Ver pendiente en la minuta.
 //
 // Cada párrafo es una lista de fragmentos; `resaltado: true` va en negritas
-// cursivas, como "Bundle of Everything" o "Y esto apenas empieza."
+// cursivas, como "Bundle of Everything" o "Y esto apenas empieza.".
+// `web`: texto que reemplaza a `texto` en la versión web (lg).
 export const privacidad = {
   parrafosAntes: [
     [
@@ -27,9 +28,11 @@ export const privacidad = {
 
   parrafosDespues: [
     [
+      // Distinto por formato (así viene en cada diseño): celular "club", web "red social"
+      { texto: 'No es un club', web: 'No es una red social' },
       {
         texto:
-          'No es un club, no es una suscripción. Es simplemente un lugar para compartir cosas que crees que merecen ser compartidas y encontrar nuevas recomendaciones. Porque nunca sabes dónde vas a encontrar tu próximo libro favorito, esa canción que no dejarás de escuchar o ese café al que querrás regresar.',
+          ', no es una suscripción. Es simplemente un lugar para compartir cosas que crees que merecen ser compartidas y encontrar nuevas recomendaciones. Porque nunca sabes dónde vas a encontrar tu próximo libro favorito, esa canción que no dejarás de escuchar o ese café al que querrás regresar.',
       },
     ],
     [

@@ -10,16 +10,23 @@ import TituloApilado from '../components/TituloApilado'
 // Sección "Aviso de privacidad" (por ahora, el texto de presentación del diseño).
 // Animación: el título apilado aparece línea por línea; los párrafos, la frase
 // azul y el bloque del video aparecen suavemente conforme se llega a ellos.
+// Web (lg): título a la izquierda, línea vertical y el texto a la derecha.
+// El diseño web no muestra el bloque del video, así que ahí no va.
 
 // Párrafo justificado con la última línea centrada, como en el diseño
 function Parrafo({ fragmentos }) {
   return (
     <p className="aparecer text-justify hyphens-auto [text-align-last:center]">
-      {fragmentos.map(({ texto, resaltado }, i) =>
+      {fragmentos.map(({ texto, resaltado, web }, i) =>
         resaltado ? (
           <strong key={i} className="font-bold italic">
             {texto}
           </strong>
+        ) : web ? (
+          <span key={i}>
+            <span className="lg:hidden">{texto}</span>
+            <span className="hidden lg:inline">{web}</span>
+          </span>
         ) : (
           <span key={i}>{texto}</span>
         ),
@@ -58,18 +65,22 @@ export default function Privacidad() {
   const { parrafosAntes, frase, parrafosDespues } = privacidad
 
   return (
-    <div ref={root} className="flex min-h-svh flex-col overflow-x-hidden bg-crema">
+    <div ref={root} className="flex min-h-svh flex-col overflow-x-clip bg-crema">
       <Header className="fade-suave" />
 
-      <main className="flex flex-col items-center pt-12">
-        <TituloApilado lineas={preRegistro.titulo} titulo={marca} className="text-cafe" />
+      <main className="flex flex-col items-center pt-12 lg:grid lg:flex-1 lg:grid-cols-[calc(var(--d)*425)_1fr] lg:items-center lg:pt-[calc(var(--d)*40)] lg:pb-[calc(var(--d)*50)]">
+        <TituloApilado
+          lineas={preRegistro.titulo}
+          titulo={marca}
+          className="text-cafe lg:ml-[calc(var(--d)*147)] lg:justify-self-start lg:gap-y-[calc(var(--d)*12)] lg:text-[calc(var(--d)*27)]"
+        />
 
-        <div className="mt-12 flex w-[80%] max-w-md flex-col gap-4 font-archivo text-[11.5px] leading-[1.3] tracking-[0.06em] text-cafe">
+        <div className="mt-12 flex w-[80%] max-w-md flex-col gap-4 font-archivo text-[11.5px] leading-[1.3] tracking-[0.06em] text-cafe lg:mt-0 lg:w-auto lg:max-w-none lg:justify-center lg:gap-[calc(var(--d)*16)] lg:self-stretch lg:border-l lg:border-cafe lg:pr-[calc(var(--d)*120)] lg:pl-[calc(var(--d)*125)] lg:text-[calc(var(--d)*12.5)] lg:min-h-[calc(var(--d)*470)]">
           {parrafosAntes.map((fragmentos, i) => (
             <Parrafo key={i} fragmentos={fragmentos} />
           ))}
 
-          <p className="aparecer my-4 text-center text-[15px] tracking-normal text-tinta italic">
+          <p className="aparecer my-4 text-center text-[15px] tracking-normal text-tinta italic lg:my-[calc(var(--d)*14)] lg:text-[calc(var(--d)*19)]">
             {frase.normal} <strong className="font-bold">{frase.resaltado}</strong>
           </p>
 
@@ -79,10 +90,10 @@ export default function Privacidad() {
         </div>
 
         {/* Video: aún no existe. Bloque café como espacio reservado */}
-        <div className="aparecer mt-16 aspect-[958/378] w-full bg-cafe" aria-hidden="true" />
+        <div className="aparecer mt-16 aspect-[958/378] w-full bg-cafe lg:hidden" aria-hidden="true" />
       </main>
 
-      <Footer className="fade-suave mt-10" />
+      <Footer className="fade-suave mt-10 lg:mt-0" />
     </div>
   )
 }

@@ -72,36 +72,62 @@ export default function Inicio() {
   return (
     <section ref={root} className="relative h-svh overflow-hidden bg-crema">
       {/* Capa 1: Inicio */}
-      <div className="capa-intro absolute inset-0 flex flex-col items-center justify-center gap-14 pb-16">
+      <div className="capa-intro absolute inset-0 flex flex-col items-center justify-center gap-14 pb-16 lg:justify-start lg:gap-[calc(var(--d)*36)] lg:pt-[calc(var(--d)*162)] lg:pb-0">
         {/* Tamaño del video: w-[..%] = ancho en el celular; max-w-.. = tope en pantallas grandes */}
-        <IntroVideo src={animPrincipal} className="intro-item aspect-[384/471] w-[75%] max-w-100" />
-        <p className="intro-item text-[11px] tracking-[0.32em] uppercase">{inicio.lema}</p>
+        <IntroVideo src={animPrincipal} className="intro-item aspect-[384/471] w-[75%] max-w-100 lg:hidden" />
+        {/* Web: la animación horizontal aún no existe. Bloque café reservado
+            (648 × 356 en el diseño); cambiarlo por el video cuando esté */}
+        <div
+          aria-hidden="true"
+          className="intro-item hidden h-[calc(var(--d)*356)] w-[calc(var(--d)*648)] bg-cafe lg:block"
+        />
+        <p className="intro-item text-[11px] tracking-[0.32em] uppercase lg:text-[calc(var(--d)*27)] lg:tracking-[0.3em]">
+          {inicio.lema}
+        </p>
       </div>
 
       {/* Capa 2: Pre-registro (oculta hasta el scroll) */}
       <div className="capa-registro invisible absolute inset-0 flex flex-col opacity-0">
-        <Header className="anim-item" />
+        {/* En web el encabezado está fijo arriba (ver abajo), igual en ambas pantallas */}
+        <div className="anim-item lg:hidden">
+          <Header />
+        </div>
         {/* Sello: no forma parte del fade; se estampa al final (ver useGSAP) */}
         <img
           src={selloUrl}
           alt=""
-          className="sello pointer-events-none absolute top-[15%] -right-[3%] z-10 w-[37%] max-w-48 select-none"
+          className="sello pointer-events-none absolute top-[15%] -right-[3%] z-10 w-[37%] max-w-48 select-none lg:top-[63%] lg:right-[calc(var(--d)*30)] lg:w-[calc(var(--d)*150)] lg:max-w-none"
         />
 
-        <div className="flex flex-1 flex-col items-center justify-center gap-12 pb-16">
-          <TituloApilado lineas={preRegistro.titulo} titulo={marca} />
+        {/* Celular: todo en una columna. Web: título a la izquierda, línea
+            vertical, y texto + botones a la derecha */}
+        <div className="flex flex-1 flex-col items-center justify-center gap-12 pb-16 lg:grid lg:grid-cols-[calc(var(--d)*425)_1fr] lg:items-center lg:gap-0 lg:pt-[calc(var(--d)*100)] lg:pb-[calc(var(--d)*40)]">
+          <div className="lg:flex lg:justify-start lg:pl-[calc(var(--d)*147)]">
+            <TituloApilado lineas={preRegistro.titulo} titulo={marca} className="lg:gap-y-[calc(var(--d)*12)] lg:text-[calc(var(--d)*27)]" />
+          </div>
 
-          <TextoJustificado
-            lineas={preRegistro.descripcion}
-            className="anim-item w-[60%] max-w-72 text-[9px] font-bold tracking-[0.42em] uppercase"
-          />
+          <div className="contents lg:flex lg:h-[calc(var(--d)*467)] lg:w-max lg:flex-col lg:items-center lg:justify-center lg:gap-[calc(var(--d)*58)] lg:border-l lg:border-cafe lg:pl-[calc(var(--d)*139)]">
+            <TextoJustificado
+              lineas={preRegistro.descripcion}
+              className="anim-item w-[60%] max-w-72 text-[9px] font-bold tracking-[0.42em] uppercase lg:w-[calc(var(--d)*423)] lg:max-w-none lg:gap-y-[calc(var(--d)*15)] lg:text-[calc(var(--d)*13.5)]"
+            />
 
-          <div className="anim-item flex w-[48%] max-w-60 flex-col gap-3">
-            {preRegistro.botones.map((boton) => (
-              <Boton key={boton.label} {...boton} />
-            ))}
+            <div className="anim-item flex w-[42%] max-w-52 flex-col gap-3 lg:w-[calc(var(--d)*280)] lg:max-w-none lg:gap-[calc(var(--d)*19)]">
+              {preRegistro.botones.map((boton) => (
+                <Boton
+                  key={boton.label}
+                  {...boton}
+                  className="lg:py-[calc(var(--d)*20)] lg:text-[calc(var(--d)*14)] lg:tracking-[0.08em]"
+                />
+              ))}
+            </div>
           </div>
         </div>
+      </div>
+
+      {/* Web: encabezado fijo, igual en ambas pantallas */}
+      <div className="intro-item absolute inset-x-0 top-0 z-10 hidden lg:block">
+        <Header />
       </div>
 
       {/* Pie fijo, igual en ambas pantallas */}

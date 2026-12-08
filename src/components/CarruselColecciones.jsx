@@ -7,7 +7,9 @@ import FundaColeccion from './FundaColeccion'
 // Carrusel horizontal de colecciones. Usa el scroll nativo del navegador con
 // "snap": se desliza con el dedo, con inercia, y cada funda se acomoda al
 // centro. Las vecinas se asoman por los lados.
-// Medidas en vw (ancho de pantalla): funda 69vw, separación 5vw, márgenes 15.5vw.
+// Medidas: celular funda 69vw y separación 5vw. Web (lg) funda 34.5vw y
+// separación 3.7vw, como en el diseño (con tope por la altura de la pantalla
+// para que quepa completa). Los márgenes laterales centran la funda: (100% − funda) / 2.
 //
 // Al entrar arranca en la funda de en medio (con 20 → la 11), para que haya
 // colecciones a ambos lados y se note que se puede deslizar hacia los dos.
@@ -19,6 +21,9 @@ import FundaColeccion from './FundaColeccion'
 // se encogen (ESCALA_LATERAL) y se acercan a ella. El tamaño cambia poco a poco
 // siguiendo el dedo: la que se acerca al centro crece y la que se va se encoge.
 const ESCALA_LATERAL = 0.78
+// En web las tres fundas visibles van del mismo tamaño, como en el diseño
+const ESCALA_LATERAL_WEB = 1
+const esWeb = () => window.matchMedia('(min-width: 64rem)').matches
 
 // Inactividad: si nadie toca ni desliza durante ESPERA_INACTIVIDAD, la tarjeta
 // de la funda central se asoma como si quisiera salir del sobre. Mientras siga
@@ -42,13 +47,14 @@ export default function CarruselColecciones({ items, activo, pausado = false, on
     const contenedor = pista.current
     if (!contenedor) return
     const centro = contenedor.scrollLeft + contenedor.clientWidth / 2
+    const lateral = esWeb() ? ESCALA_LATERAL_WEB : ESCALA_LATERAL
     for (const diapositiva of contenedor.children) {
       const ancho = diapositiva.offsetWidth
       const paso = ancho + parseFloat(getComputedStyle(contenedor).columnGap)
       // 0 = al centro, 1 = una posición a un lado (se limita a 1)
       const distancia = (diapositiva.offsetLeft + ancho / 2 - centro) / paso
       const cercania = Math.min(Math.abs(distancia), 1)
-      const escala = 1 - (1 - ESCALA_LATERAL) * cercania
+      const escala = 1 - (1 - lateral) * cercania
       // Al encogerse, se acerca al centro para no dejar un hueco grande
       const acercar = -Math.sign(distancia) * ((1 - escala) * ancho) / 2
       diapositiva.style.transform = `translateX(${acercar}px) scale(${escala})`
@@ -207,31 +213,72 @@ export default function CarruselColecciones({ items, activo, pausado = false, on
     })
   })
 
+  // Flechas invisibles (web): mueven el carrusel una funda a cada lado
+  const mover = (direccion) => {
+    const contenedor = pista.current
+    const [primera] = contenedor.children
+    const paso = primera.offsetWidth + parseFloat(getComputedStyle(contenedor).columnGap)
+    contenedor.scrollBy({ left: direccion * paso, behavior: reducirMovimiento() ? 'auto' : 'smooth' })
+  }
+
   return (
-    <div
-      ref={pista}
-      onScroll={alDesplazar}
-      role="region"
-      aria-roledescription="carrusel"
-      aria-label="Colecciones"
-      className="-my-16 flex w-full snap-x snap-mandatory gap-[5vw] overflow-x-auto overscroll-x-contain px-[15.5vw] py-16 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    >
-      {items.map(({ id, nombre }, i) => (
-        <div
-          key={id}
-          role="group"
-          aria-roledescription="diapositiva"
-          aria-label={`Favoritos de ${nombre}, ${i + 1} de ${items.length}`}
-          className={`w-[69vw] max-w-md shrink-0 snap-center snap-always will-change-transform ${i === indiceInicial ? 'diapositiva-inicial' : ''}`}
+    // --funda: ancho de cada funda (lo usan la pista y las flechas)
+    <div className="relative [--funda:min(69vw,28rem)] lg:[--funda:min(34.5vw,calc((100svh-calc(var(--d)*300))*0.7226))]">
+      {/* Flechas invisibles (solo web, con mouse): cubren los lados del
+          carrusel, fuera de la funda central. Al pasar el mouse el cursor
+          cambia a mano; con teclado se ve la flecha al enfocarlas. En
+          celular no van: ahí se desliza con el dedo. */}
+      {[
+        { direccion: -1, etiqueta: 'Colección anterior', lado: 'left-0', flecha: 'M7 1 1 6l6 5' },
+        { direccion: 1, etiqueta: 'Colección siguiente', lado: 'right-0', flecha: 'M1 1l6 5-6 5' },
+      ].map(({ direccion, etiqueta, lado, flecha }) => (
+        <button
+          key={direccion}
+          type="button"
+          aria-label={etiqueta}
+          onClick={() => mover(direccion)}
+          className={`group absolute inset-y-0 ${lado} z-10 hidden w-[calc((100%-var(--funda))/2)] cursor-pointer items-center justify-center outline-none lg:flex`}
         >
-          <FundaColeccion
-            nombre={nombre}
-            color={textos.colores[i % textos.colores.length]}
-            conEntrada={i === indiceInicial}
-            onAbrir={(tarjeta, sobre) => alTocarTarjeta(i, tarjeta, sobre)}
-          />
-        </div>
+          <svg
+            width="14"
+            height="24"
+            viewBox="0 0 8 12"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            className="text-cafe opacity-0 transition-opacity group-focus-visible:opacity-100"
+            aria-hidden="true"
+          >
+            <path d={flecha} />
+          </svg>
+        </button>
       ))}
+
+      <div
+        ref={pista}
+        onScroll={alDesplazar}
+        role="region"
+        aria-roledescription="carrusel"
+        aria-label="Colecciones"
+        className="-my-16 flex w-full snap-x snap-mandatory gap-[5vw] overflow-x-auto overscroll-x-contain px-[calc((100%-var(--funda))/2)] py-16 [scrollbar-width:none] lg:gap-[3.7vw] [&::-webkit-scrollbar]:hidden"
+      >
+        {items.map(({ id, nombre }, i) => (
+          <div
+            key={id}
+            role="group"
+            aria-roledescription="diapositiva"
+            aria-label={`Favoritos de ${nombre}, ${i + 1} de ${items.length}`}
+            className={`w-[var(--funda)] shrink-0 snap-center snap-always will-change-transform ${i === indiceInicial ? 'diapositiva-inicial' : ''}`}
+          >
+            <FundaColeccion
+              nombre={nombre}
+              color={textos.colores[i % textos.colores.length]}
+              conEntrada={i === indiceInicial}
+              onAbrir={(tarjeta, sobre) => alTocarTarjeta(i, tarjeta, sobre)}
+            />
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

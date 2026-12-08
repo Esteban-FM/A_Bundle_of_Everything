@@ -11,10 +11,13 @@ const VARIANTES = {
   claro: 'bg-cafe-claro',
   oscuro: 'bg-cafe',
 }
+// Al pasar el mouse (solo en equipos con mouse; en celular no aplica):
+// todos los botones se vuelven rosa con letra café
+const HOVER = 'hover:bg-rosa hover:text-cafe'
 
 export default function Boton({ label, href, variante = 'oscuro', habilitado = true, ocupado = false, type = 'submit', className = '' }) {
   const base = `block rounded-full py-3 text-center text-[9px] tracking-[0.14em] text-crema uppercase select-none ${VARIANTES[variante]} ${className}`
-  const activo = `${base} transition-transform duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cafe`
+  const activo = `${base} ${HOVER} transition-[transform,background-color,color] duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cafe`
 
   if (!habilitado) {
     return (

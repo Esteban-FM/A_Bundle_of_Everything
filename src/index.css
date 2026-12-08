@@ -30,6 +30,18 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Versión web (desde lg = 1024px). `--d` = 1px del diseño web (capturas de
+   1136px de ancho), escalado al ancho de la pantalla y con tope en 1600px.
+   Uso: lg:text-[calc(var(--d)*11)] → 11px del diseño. */
+:root {
+  --d: 1px;
+}
+@media (width >= 64rem) {
+  :root {
+    --d: calc(min(100vw, 1600px) / 1136);
+  }
+}
+
 body {
   @apply min-h-svh bg-crema font-sans text-cafe antialiased;
 }
