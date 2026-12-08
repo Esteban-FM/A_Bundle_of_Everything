@@ -7,8 +7,12 @@
   --color-cafe-claro: #4b3c39;
   --color-tinta: #2e3486;
   --color-coral: #e8907b;
-  --color-rosa: #e3aac9;
-  --color-amarillo: #eee6a6;
+  /* Colores exactos de los SVG de las tarjetas (tarjeta_rosa/azul/amarilla.svg) */
+  --color-rosa: #efa8ca;
+  --color-amarillo: #efe596;
+  --color-azul-claro: #ccdff4;
+  --color-tinta-tarjeta: #12100b;
+  --color-arena: #b5a98a;
 
   /* Tipografía provisional hasta definir la del diseño */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;

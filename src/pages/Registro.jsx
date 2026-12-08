@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router'
 import { gsap, useGSAP } from '../lib/gsap'
-import { reducirMovimiento } from '../lib/animaciones'
+import { animarLittleThings, animarTituloFavoritos, reducirMovimiento } from '../lib/animaciones'
 import { guardarRespuesta } from '../lib/respuestas'
 import { registro } from '../data/registro'
+import { rutas } from '../data/rutas'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Boton from '../components/Boton'
 import EncabezadoTarjeta from '../components/EncabezadoTarjeta'
+import PopupAviso from '../components/PopupAviso'
+import TituloFavoritos from '../components/TituloFavoritos'
 
 // Página "Crear mi colección": formulario en una tarjeta.
 // Animación de entrada: "Favoritos del" entra desde la izquierda, "2026" desde
@@ -14,10 +18,18 @@ import EncabezadoTarjeta from '../components/EncabezadoTarjeta'
 // con su propio efecto; al final se dibuja el óvalo de "sharing".
 export default function Registro() {
   const root = useRef(null)
+  const navigate = useNavigate()
   const [enviando, setEnviando] = useState(false)
+  // Nombre de quien acaba de compartir; si existe, se muestra la tarjeta de aviso
+  const [compartido, setCompartido] = useState(null)
 
+  // Atajo de prueba SOLO en desarrollo (pnpm dev): abrir la página con
+  // ?probar-popup muestra la tarjeta de aviso sin llenar ni guardar nada.
+  // En el sitio publicado (pnpm build) este bloque no existe.
   useEffect(() => {
-    window.scrollTo(0, 0)
+    if (!import.meta.env.DEV || !new URLSearchParams(window.location.search).has('probar-popup')) return
+    const espera = setTimeout(() => setCompartido('(prueba)'), 3500)
+    return () => clearTimeout(espera)
   }, [])
 
   useGSAP(
@@ -31,37 +43,19 @@ export default function Registro() {
         return
       }
 
-      gsap
-        .timeline({ delay: 0.15 })
-        // Encabezado, pie y título
-        .from('.fade-suave', { autoAlpha: 0, duration: 0.6, ease: 'power1.out' })
-        .from('.titulo-izq', { autoAlpha: 0, x: -60, duration: 0.9, ease: 'power3.out' }, '<')
-        .from('.titulo-der', { autoAlpha: 0, x: 60, duration: 0.9, ease: 'power3.out' }, '<')
+      const tl = gsap.timeline({ delay: 0.15 })
+      // Encabezado, pie y título
+      tl.from('.fade-suave', { autoAlpha: 0, duration: 0.6, ease: 'power1.out' })
+      animarTituloFavoritos(tl)
 
+      tl
         // Tarjeta: cae suave con un ligero giro y se asienta
         .from('.tarjeta', { autoAlpha: 0, y: -50, rotation: -5, scale: 1.06, duration: 1.1, ease: 'power3.out' }, '-=0.3')
         // El papel amarillo se acomoda un instante después, como empujado
         .from('.papel', { rotation: -3, x: -8, y: -6, duration: 0.9, ease: 'power2.out' }, '<0.35')
 
-        // "little": letras que brincan una por una
-        .from('.palabra-little .letra', { autoAlpha: 0, y: -10, duration: 0.45, stagger: 0.05, ease: 'back.out(3)' }, '-=0.5')
-        // "things": letras que se voltean hacia abajo
-        .from(
-          '.palabra-things .letra',
-          { autoAlpha: 0, rotationX: -90, transformOrigin: '50% 0%', duration: 0.5, stagger: 0.05, ease: 'power2.out' },
-          '<0.2',
-        )
-        // "worth": se revela de izquierda a derecha, como escrita
-        .fromTo(
-          '.palabra-worth',
-          { clipPath: 'inset(0 100% 0 0)' },
-          { clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: 'power1.inOut' },
-          '<0.25',
-        )
-        // "sharing": entra inclinada y se endereza
-        .from('.palabra-sharing', { autoAlpha: 0, x: -6, skewX: -25, duration: 0.5, ease: 'power2.out' }, '<0.3')
-        // Óvalo dibujado a mano (más rápido a media vuelta, como un trazo real)
-        .from('.ovalo-trazo', { drawSVG: '0%', duration: 0.9, ease: 'power2.inOut' }, '-=0.1')
+        // "little things worth sharing", cada palabra con su efecto (ver animaciones.js)
+        .add(animarLittleThings(root.current.querySelector('.tarjeta')), '-=0.5')
 
         // Botón
         .from('.boton-enviar', { autoAlpha: 0, y: 12, duration: 0.5, ease: 'power2.out' }, '-=0.4')
@@ -75,26 +69,26 @@ export default function Registro() {
     const datos = Object.fromEntries(
       [...new FormData(evento.currentTarget)].map(([campo, valor]) => [campo, String(valor).trim()]),
     )
+    const formulario = evento.currentTarget
     setEnviando(true)
     try {
       await guardarRespuesta(datos)
-      // PENDIENTE: definir qué ve el usuario después de compartir
+      // Se vacía el formulario para que no se comparta dos veces
+      formulario.reset()
+      setCompartido(datos.nombre)
     } finally {
       setEnviando(false)
     }
   }
 
-  const { titulo, encabezado, campos } = registro
+  const { encabezado, campos } = registro
 
   return (
     <div ref={root} className="flex min-h-svh flex-col overflow-x-hidden bg-crema">
       <Header className="fade-suave" />
 
       <main className="flex flex-1 flex-col items-center px-6 pt-14 pb-10">
-        <h1 className="flex w-[78%] max-w-sm justify-between text-[15px] font-bold tracking-[0.3em] text-tinta uppercase">
-          <span className="titulo-izq">{titulo.izquierda}</span>
-          <span className="titulo-der">{titulo.derecha}</span>
-        </h1>
+        <TituloFavoritos />
 
         <form onSubmit={enviar} className="mt-12 flex w-full flex-col items-center">
           {/* Tarjeta rosa con papel amarillo detrás; cae como un sello */}
@@ -102,7 +96,7 @@ export default function Registro() {
             <div aria-hidden="true" className="papel absolute inset-0 translate-x-1 translate-y-1.5 rotate-[1.2deg] bg-amarillo" />
 
             <div className="relative bg-rosa px-5 pt-6 pb-7 text-cafe">
-              <EncabezadoTarjeta {...encabezado} className="mb-6" />
+              <EncabezadoTarjeta {...encabezado} className="mx-auto mb-6" />
 
               <div className="flex flex-col gap-7">
                 {campos.map((campo) => (
@@ -119,6 +113,14 @@ export default function Registro() {
       </main>
 
       <Footer className="fade-suave" />
+
+      <PopupAviso
+        abierto={compartido !== null}
+        nombre={compartido}
+        onCerrar={() => setCompartido(null)}
+        // Después de dejar su número, la persona regresa al Inicio
+        onEnviado={() => navigate(rutas.inicio)}
+      />
     </div>
   )
 }
@@ -146,9 +148,9 @@ function Campo({ id, numero, etiqueta, descripcion, tipo }) {
         {descripcion}
       </p>
       {tipo === 'area' ? (
-        <textarea id={id} name={id} rows={3} required onBlur={limpiarEspacios} aria-describedby={idDescripcion} className={`${estiloCampo} resize-none`} />
+        <textarea id={id} name={id} rows={1} required onBlur={limpiarEspacios} aria-describedby={idDescripcion} className={`${estiloCampo} h-11 resize-none py-2.5 leading-6`} />
       ) : (
-        <input id={id} name={id} type="text" required onBlur={limpiarEspacios} autoComplete="name" aria-describedby={idDescripcion} className={estiloCampo} />
+        <input id={id} name={id} type="text" required onBlur={limpiarEspacios} autoComplete="name" aria-describedby={idDescripcion} className={`${estiloCampo} h-7 py-0`} />
       )}
     </div>
   )

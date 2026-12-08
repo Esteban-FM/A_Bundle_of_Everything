@@ -36,9 +36,14 @@ export const preRegistro = {
     'descubrimientos.',
   ],
   // habilitado: false → el botón se muestra atenuado y no responde.
-  // "Ver otras colecciones" se habilita cuando ya haya registros de varias personas.
+  // "Ver otras colecciones": activo SOLO en desarrollo (pnpm dev) para ir
+  // probando la página; en el sitio publicado sigue inhabilitado.
+  // Cambiar a `true` cuando ya haya registros de varias personas.
   botones: [
     { label: 'Crear mi colección', href: rutas.registro, variante: 'claro', habilitado: true },
-    { label: 'Ver otras colecciones', href: rutas.colecciones, variante: 'oscuro', habilitado: false },
+    { label: 'Ver otras colecciones', href: rutas.colecciones, variante: 'oscuro', habilitado: import.meta.env.DEV },
   ],
 }
+
+// Título "FAVORITOS DEL  2026" (se usa en Registro y en Colecciones)
+export const tituloFavoritos = { izquierda: 'Favoritos del', derecha: '2026' }

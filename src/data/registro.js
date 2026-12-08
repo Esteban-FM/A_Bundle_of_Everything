@@ -1,10 +1,7 @@
 // Contenido de la página de Registro ("Crear mi colección").
-// Textos tomados del diseño. Pendiente de confirmar con el cliente:
-// - la descripción de la pregunta 02 (es igual a la de la 03)
+// Textos tomados del diseño y confirmados con el cliente.
 
 export const registro = {
-  titulo: { izquierda: 'Favoritos del', derecha: '2026' },
-
   // Encabezado de la tarjeta: "little things / worth (sharing)"
   encabezado: {
     linea1: ['little', 'things'],
@@ -30,8 +27,7 @@ export const registro = {
       id: 'musica',
       numero: '02',
       etiqueta: 'Descubrimiento o redescubrimiento musical del 2026.',
-      // PENDIENTE: confirmar texto (es el mismo que la pregunta 03)
-      descripcion: 'Una película, serie, documental o video que recomendarías sin pensarlo dos veces.',
+      descripcion: 'Una canción, álbum que recomendarías.',
       tipo: 'area',
     },
     {
@@ -44,4 +40,15 @@ export const registro = {
   ],
 
   boton: 'Compartir',
+
+  // Tarjeta emergente que aparece después de "Compartir"
+  popup: {
+    titulo: { resaltado: 'More favorites', resto: 'are coming!' },
+    // PROVISIONAL: adaptado del diseño (que pedía correo). Confirmar texto final.
+    descripcion: 'Déjanos tu WhatsApp y te avisaremos cuando haya nuevas respuestas para descubrir.',
+    // PROVISIONAL: número de ejemplo. Confirmar formato/país (¿México, 10 dígitos?).
+    placeholder: '55 1234 5678',
+    boton: 'Avisarme',
+    cerrar: 'Cerrar',
+  },
 }

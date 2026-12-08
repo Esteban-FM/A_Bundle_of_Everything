@@ -12,16 +12,18 @@ const Letras = ({ texto }) =>
     </span>
   ))
 
-export default function EncabezadoTarjeta({ linea1, linea2, className = '' }) {
+// Todo está medido en `em`, así que cambiando el tamaño de letra (prop `tamano`)
+// se escala completo: espacios y óvalo incluidos.
+export default function EncabezadoTarjeta({ linea1, linea2, tamano = 'text-[13px]', className = '' }) {
   const [little, things] = linea1
   const [worth, sharing] = linea2
 
   return (
     <p
       aria-label={`${little} ${things} ${worth} ${sharing}`}
-      className={`mx-auto grid w-max gap-y-1 text-[13px] tracking-[0.1em] ${className}`}
+      className={`grid w-max gap-y-[0.3em] tracking-[0.1em] ${tamano} ${className}`}
     >
-      <span aria-hidden="true" className="flex justify-between gap-8">
+      <span aria-hidden="true" className="flex justify-between gap-[2.5em]">
         <span className="palabra-little">
           <Letras texto={little} />
         </span>
@@ -30,15 +32,15 @@ export default function EncabezadoTarjeta({ linea1, linea2, className = '' }) {
         </span>
       </span>
 
-      <span aria-hidden="true" className="flex items-center justify-between gap-4">
+      <span aria-hidden="true" className="flex items-center justify-between gap-[1.2em]">
         <span className="palabra-worth">{worth}</span>
-        <span className="relative px-1.5">
+        <span className="relative px-[0.45em]">
           <span className="palabra-sharing inline-block font-semibold italic">{sharing}</span>
           {/* Óvalo trazado "a mano": irregular y se pasa un poco del inicio */}
           <svg
             viewBox="0 0 100 40"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute -inset-x-1 -inset-y-1.5 h-[calc(100%+0.75rem)] w-[calc(100%+0.5rem)] -rotate-2 overflow-visible"
+            className="pointer-events-none absolute -inset-x-[0.3em] -inset-y-[0.45em] h-[calc(100%+0.9em)] w-[calc(100%+0.6em)] -rotate-2 overflow-visible"
           >
             <path
               className="ovalo-trazo"

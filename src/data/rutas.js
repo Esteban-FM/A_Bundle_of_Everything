@@ -2,5 +2,5 @@
 export const rutas = {
   inicio: '/',
   registro: '/crear-coleccion',
-  colecciones: '/colecciones', // página final (aún no existe)
+  colecciones: '/colecciones', // página final: colecciones de todas las personas
 }
