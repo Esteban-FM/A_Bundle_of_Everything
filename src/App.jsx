@@ -19,7 +19,8 @@ function ScrollArriba() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    // basename: para que las rutas funcionen también dentro de una subcarpeta (GitHub Pages)
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollArriba />
       <Routes>
         <Route path={rutas.inicio} element={<Inicio />} />
