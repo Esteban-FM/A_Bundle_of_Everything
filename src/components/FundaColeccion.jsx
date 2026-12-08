@@ -20,7 +20,7 @@ export default function FundaColeccion({ nombre, color, conEntrada = false }) {
   return (
     <div className="relative aspect-[743.94/1029.5] w-full">
       {/* Tarjeta: 687.47 de ancho, centrada (sobresale 29.43 a cada lado del sobre) */}
-      <TarjetaColeccion nombre={nombre} color={color} className="absolute top-0 left-[3.956%] w-[92.41%]" />
+      <TarjetaColeccion nombre={nombre} color={color} className="tarjeta-coleccion absolute top-0 left-[3.956%] w-[92.41%]" />
 
       {/* Sobre de acetato y lo que va encima de él */}
       <div className="@container absolute top-[21.95%] left-0 h-[78.05%] w-full">
