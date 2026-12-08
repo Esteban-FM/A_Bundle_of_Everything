@@ -7,6 +7,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import TituloFavoritos from '../components/TituloFavoritos'
 import CarruselColecciones from '../components/CarruselColecciones'
+import TarjetaAbierta from '../components/TarjetaAbierta'
 
 // Página final "Ver otras colecciones": carrusel con la colección de cada
 // persona. Por ahora con DATOS DE EJEMPLO; después vendrán de
@@ -15,6 +16,8 @@ export default function Colecciones() {
   const root = useRef(null)
   // Se activa cuando el carrusel terminó de entrar, para animar la funda central
   const [carruselListo, setCarruselListo] = useState(false)
+  // Tarjeta abierta: { persona, color, tarjeta, sobre } o null
+  const [abierta, setAbierta] = useState(null)
 
   useGSAP(
     () => {
@@ -41,6 +44,18 @@ export default function Colecciones() {
     { scope: root },
   )
 
+  // Al tocar la tarjeta central: se guarda qué abrir y qué atenuar
+  // (el título, el texto y las demás fundas, no la que se abre)
+  function abrir(datos) {
+    const atenuar = [
+      ...root.current.querySelectorAll('.atenuable'),
+      ...[...root.current.querySelectorAll('[aria-roledescription=diapositiva]')].filter(
+        (d) => !d.contains(datos.tarjeta),
+      ),
+    ]
+    setAbierta({ ...datos, atenuar })
+  }
+
   const { descripcion } = colecciones
 
   return (
@@ -48,14 +63,19 @@ export default function Colecciones() {
       <Header className="fade-suave" />
 
       <main className="flex flex-1 flex-col items-center pt-14 pb-10">
-        <TituloFavoritos />
+        <TituloFavoritos className="atenuable" />
 
         <div className="carrusel mt-10 w-full">
-          <CarruselColecciones items={coleccionesEjemplo} activo={carruselListo} />
+          <CarruselColecciones
+            items={coleccionesEjemplo}
+            activo={carruselListo}
+            pausado={abierta !== null}
+            onAbrir={abrir}
+          />
         </div>
 
         {/* inline-grid: la primera línea define el ancho y la segunda se reparte en él */}
-        <p className="descripcion mt-12 inline-grid text-[12.5px] leading-snug text-cafe">
+        <p className="descripcion atenuable mt-12 inline-grid text-[12.5px] leading-snug text-cafe">
           <span>{descripcion.linea1}</span>
           <span className="flex justify-between gap-4">
             <span>{descripcion.linea2}</span>
@@ -65,6 +85,13 @@ export default function Colecciones() {
       </main>
 
       <Footer className="fade-suave" />
+
+      {abierta && (
+        <TarjetaAbierta
+          {...abierta}
+          onCerrado={() => setAbierta(null)}
+        />
+      )}
     </div>
   )
 }

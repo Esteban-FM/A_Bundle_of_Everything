@@ -14,7 +14,15 @@
   --color-tinta-tarjeta: #12100b;
   --color-arena: #b5a98a;
 
-  /* Tipografía provisional hasta definir la del diseño */
+  /* Archivo: fuente de las tarjetas (viene en sus SVG). Cargada desde el
+     proyecto (@fontsource-variable/archivo), sin depender de Google Fonts */
+  --font-archivo: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  /* Colores del contenido de la tarjeta abierta (de tarjeta_*_info.svg) */
+  --color-renglon: #de83b3;
+  --color-pregunta: #2d2e82;
+  --color-respuesta: #3f2923;
+
+  /* Tipografía provisional del resto del sitio hasta definir la del diseño */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
 

@@ -10,3 +10,10 @@ export const colecciones = {
   // Las tarjetas se intercalan en este orden de colores
   colores: ['rosa', 'azul', 'amarilla'],
 }
+
+// Color de fondo de cada tarjeta (tokens de src/index.css)
+export const COLORES_TARJETA = {
+  rosa: 'var(--color-rosa)',
+  azul: 'var(--color-azul-claro)',
+  amarilla: 'var(--color-amarillo)',
+}

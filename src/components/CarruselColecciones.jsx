@@ -30,7 +30,10 @@ const ESPERA_INACTIVIDAD = 4500 // milisegundos
 // negativo (-my-16): da 64px de aire para que la tarjeta suba sin cortarse
 // y la página queda igual que antes.
 
-export default function CarruselColecciones({ items, activo }) {
+// `onAbrir({ persona, color, tarjeta, sobre })`: se tocó la tarjeta central.
+// Si se toca una vecina, primero se desliza al centro.
+// `pausado`: no animar por inactividad (p. ej. mientras hay una tarjeta abierta).
+export default function CarruselColecciones({ items, activo, pausado = false, onAbrir }) {
   const pista = useRef(null)
   const indiceInicial = Math.floor(items.length / 2)
 
@@ -156,7 +159,7 @@ export default function CarruselColecciones({ items, activo }) {
   const alInteractuar = useEffectEvent(() => regresarTarjeta())
 
   useEffect(() => {
-    if (!activo || reducirMovimiento()) return
+    if (!activo || pausado || reducirMovimiento()) return
     const contenedor = pista.current
     let temporizador
 
@@ -182,7 +185,27 @@ export default function CarruselColecciones({ items, activo }) {
       eventos.forEach((e) => window.removeEventListener(e, reiniciar))
       contenedor.removeEventListener('scroll', reiniciar)
     }
-  }, [activo])
+  }, [activo, pausado])
+
+  // Tocar una tarjeta: si es la central se abre; si es una vecina, se centra.
+  // (contextSafe solo envuelve la función; las refs se leen al tocar)
+  // oxlint-disable-next-line react/refs
+  const alTocarTarjeta = contextSafe((indice, tarjeta, sobre) => {
+    const diapositiva = tarjeta.closest('[aria-roledescription=diapositiva]')
+    if (diapositiva !== diapositivaCentral()) {
+      diapositiva.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+      return
+    }
+    // Si se estaba asomando, regresa a su lugar antes de abrirse
+    asomo.current?.kill()
+    gsap.set(tarjeta, { yPercent: 0, rotation: 0 })
+    onAbrir?.({
+      persona: items[indice],
+      color: textos.colores[indice % textos.colores.length],
+      tarjeta,
+      sobre,
+    })
+  })
 
   return (
     <div
@@ -205,6 +228,7 @@ export default function CarruselColecciones({ items, activo }) {
             nombre={nombre}
             color={textos.colores[i % textos.colores.length]}
             conEntrada={i === indiceInicial}
+            onAbrir={(tarjeta, sobre) => alTocarTarjeta(i, tarjeta, sobre)}
           />
         </div>
       ))}
