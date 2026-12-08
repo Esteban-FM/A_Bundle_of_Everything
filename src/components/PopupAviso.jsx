@@ -118,7 +118,7 @@ export default function PopupAviso({ abierto, nombre, coleccionId, onCerrar, onE
         </h2>
 
         <form onSubmit={avisarme} className="mt-5">
-          <label htmlFor="correo" id="popup-descripcion" className="block text-justify text-[12px] leading-snug text-cafe">
+          <label htmlFor="correo" id="popup-descripcion" className="block text-justify text-[17px] leading-snug text-cafe">
             {textos.descripcion}
           </label>
           <input
