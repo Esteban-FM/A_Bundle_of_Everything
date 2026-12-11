@@ -2,7 +2,8 @@ import { useState } from 'react'
 
 // Contenedor de la animación de inicio. Mientras el video carga muestra un
 // esqueleto muy tenue (pulso suave); al estar listo, el video aparece con fade
-// y el contenedor queda transparente para fundirse con el fondo.
+// y el contenedor queda transparente para fundirse con el fondo. Se reproduce
+// una sola vez y se queda en el último cuadro (sin loop).
 export default function IntroVideo({ src, poster, className = '' }) {
   const [listo, setListo] = useState(false)
 
@@ -15,7 +16,6 @@ export default function IntroVideo({ src, poster, className = '' }) {
           poster={poster}
           autoPlay
           muted
-          loop
           playsInline
           preload="auto"
           onCanPlay={() => setListo(true)}

@@ -9,7 +9,7 @@ import TituloApilado from '../components/TituloApilado'
 import TextoJustificado from '../components/TextoJustificado'
 import IntroVideo from '../components/IntroVideo'
 import Boton from '../components/Boton'
-import animPrincipal from '../assets/Video/Anim_P.mp4'
+import animPrincipal from '../assets/Video/animacionpp.mp4'
 
 // Pantalla de Inicio → (fade al hacer scroll) → Pre-registro.
 // La sección se queda fija mientras dura el scroll de la transición.
