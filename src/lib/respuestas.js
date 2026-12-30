@@ -74,6 +74,8 @@ export async function guardarCorreo({ correo, nombre, coleccionId }) {
 // Colecciones visibles: [{ id, nombre, respuestas: { libro, … } }]
 export async function obtenerColecciones() {
   if (SIMULADA) return simular(coleccionesEjemplo)
-  const { colecciones } = await llamar('colecciones.php')
+  // no-cache: que quien acaba de compartir vea ya su colección, y no una
+  // lista guardada por su navegador un momento antes
+  const { colecciones } = await llamar('colecciones.php', { cache: 'no-cache' })
   return colecciones
 }

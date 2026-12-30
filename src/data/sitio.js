@@ -6,14 +6,12 @@ export const marca = 'A Bundle of Everything'
 
 const instagram = { label: 'Instagram', href: 'https://www.instagram.com/abundleof_/' }
 
-// "Favoritos 2026" sigue la misma regla que "Ver otras colecciones": activo
-// solo en desarrollo hasta que haya registros de varias personas.
 // `fuenteWeb`: fuente del enlace en el menú de arriba (web)
 const about = { label: 'About', href: rutas.about, habilitado: true, fuenteWeb: 'font-archivo font-medium' }
 const favoritos = {
   label: 'Favoritos 2026',
   href: rutas.colecciones,
-  habilitado: import.meta.env.DEV,
+  habilitado: true,
   fuenteWeb: 'font-archivo font-bold',
 }
 
@@ -62,12 +60,9 @@ export const preRegistro = {
     'descubrimientos.',
   ],
   // habilitado: false → el botón se muestra atenuado y no responde.
-  // "Ver otras colecciones": activo SOLO en desarrollo (pnpm dev) para ir
-  // probando la página; en el sitio publicado sigue inhabilitado.
-  // Cambiar a `true` cuando ya haya registros de varias personas.
   botones: [
     { label: 'Crear mi colección', href: rutas.registro, variante: 'claro', habilitado: true },
-    { label: 'Ver otras colecciones', href: rutas.colecciones, variante: 'oscuro', habilitado: import.meta.env.DEV },
+    { label: 'Ver otras colecciones', href: rutas.colecciones, variante: 'oscuro', habilitado: true },
   ],
 }
 

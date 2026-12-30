@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { gsap, useGSAP } from '../lib/gsap'
 import { animarLittleThings, animarTituloFavoritos, crearEstampado, reducirMovimiento } from '../lib/animaciones'
@@ -12,7 +12,6 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Boton from '../components/Boton'
 import EncabezadoTarjeta from '../components/EncabezadoTarjeta'
-import PopupAviso from '../components/PopupAviso'
 import TituloFavoritos from '../components/TituloFavoritos'
 
 // Página "Crear mi colección": formulario en una tarjeta.
@@ -30,19 +29,8 @@ export default function Registro() {
   const root = useRef(null)
   const navigate = useNavigate()
   const [enviando, setEnviando] = useState(false)
-  // Quien acaba de compartir: { nombre, coleccionId }; si existe, se muestra la tarjeta de aviso
-  const [compartido, setCompartido] = useState(null)
   // Código del error al compartir (ver registro.mensajes) o null
   const [error, setError] = useState(null)
-
-  // Atajo de prueba SOLO en desarrollo (pnpm dev): abrir la página con
-  // ?probar-popup muestra la tarjeta de aviso sin llenar ni guardar nada.
-  // En el sitio publicado (pnpm build) este bloque no existe.
-  useEffect(() => {
-    if (!import.meta.env.DEV || !new URLSearchParams(window.location.search).has('probar-popup')) return
-    const espera = setTimeout(() => setCompartido({ nombre: '(prueba)', coleccionId: null }), 3500)
-    return () => clearTimeout(espera)
-  }, [])
 
   useGSAP(
     () => {
@@ -89,14 +77,12 @@ export default function Registro() {
     const datos = Object.fromEntries(
       [...new FormData(evento.currentTarget)].map(([campo, valor]) => [campo, String(valor).trim()]),
     )
-    const formulario = evento.currentTarget
     setEnviando(true)
     setError(null)
     try {
-      const coleccionId = await guardarRespuesta(datos)
-      // Se vacía el formulario para que no se comparta dos veces
-      formulario.reset()
-      setCompartido({ nombre: datos.nombre, coleccionId })
+      await guardarRespuesta(datos)
+      // Ya guardada, la persona pasa directo a ver las colecciones
+      navigate(rutas.colecciones)
     } catch (e) {
       // Las respuestas NO se borran: la persona puede intentar de nuevo
       setError(e.codigo ?? 'servidor')
@@ -186,15 +172,6 @@ export default function Registro() {
       </main>
 
       <Footer className="fade-suave" />
-
-      <PopupAviso
-        abierto={compartido !== null}
-        nombre={compartido?.nombre}
-        coleccionId={compartido?.coleccionId}
-        onCerrar={() => setCompartido(null)}
-        // Después de dejar su número, la persona regresa al Inicio
-        onEnviado={() => navigate(rutas.inicio)}
-      />
     </div>
   )
 }

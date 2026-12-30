@@ -6,6 +6,12 @@ import { registro } from '../data/registro'
 import Boton from './Boton'
 import { MensajeError } from './MensajeError'
 
+// GUARDADA, SIN USO: hoy "Compartir" lleva directo a Colecciones.
+// Para volver a usarla: en Registro.jsx, después de guardarRespuesta (que
+// devuelve el id de la colección), mostrar <PopupAviso abierto nombre
+// coleccionId onCerrar onEnviado /> en lugar de navegar. Sus textos siguen en
+// src/data/registro.js (`popup`) y el correo se guarda con public/api/correo.php.
+//
 // Tarjeta emergente después de "Compartir": pide el correo para avisar
 // cuando haya nuevas respuestas.
 // - Entra rodando desde la izquierda (rollIn) y sale rodando hacia la derecha.

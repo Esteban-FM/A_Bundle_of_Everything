@@ -103,7 +103,7 @@ export const registro = {
     { texto: 'pena compartir.', resaltado: true },
   ],
 
-  // Tarjeta emergente que aparece después de "Compartir"
+  // Tarjeta emergente que pide el correo (guardada, sin uso: ver PopupAviso.jsx)
   popup: {
     titulo: { resaltado: 'More favorites', resto: 'are coming!' },
     // PROVISIONAL: confirmar texto final con el cliente.
